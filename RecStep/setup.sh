@@ -17,12 +17,16 @@ git clone https://github.com/Hacker0912/quickstep-datalog
 cd quickstep-datalog
 git checkout recstep
 
-git clone -b v1.28.1 https://github.com/grpc/grpc
+
+ech "installing gprc"
+
+git clone -b v1.28.x https://github.com/grpc/grpc
 cd grpc 
 git submodule update --init 
-make -j 16
+make -j 3
 make install 
 
+echo "installing protobuf"
 cd third_party/protobuf 
 make install
 
@@ -37,9 +41,10 @@ git submodule update
 cd third_party && ./download_and_patch_prerequisites.sh && cd ../
 
 #7. Compile and build
+echo "building quickstep"
 cd build
 cmake -D CMAKE_C_COMPILER=$CC CMAKE_CXX_COMPILER=$CXX CMAKE_BUILD_TYPE=Release -D ENABLE_NETWORK_CLI=True ..
-make quickstep_cli_shell quickstep_client -j 4
+make quickstep_cli_shell quickstep_client -j 3
 
 # recstep:
 
