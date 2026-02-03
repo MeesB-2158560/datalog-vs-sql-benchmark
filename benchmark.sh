@@ -15,8 +15,6 @@ for benchmark in $benchmarks; do
 
         programfiles=$(yq ".$db.files[]" $benchmark)
         
-        rm -rf "./execution/$db"
-        mkdir "./execution/$db" 
 
         for file in $programfiles; do
             fileToMove="./programs/$db/$file"
