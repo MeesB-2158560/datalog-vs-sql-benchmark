@@ -5,4 +5,5 @@ data/set2/*
 data/set3/*
 !data/set3/.gitkeep
 
-
+scripts/GTgraph/data
+scripts/GTgraph/result
