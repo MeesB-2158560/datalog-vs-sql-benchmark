@@ -1,30 +1,29 @@
 {
-  description = "datalog vs sql benchmark flake";
+  description = "A minimal dev environment with yq and logging aliases";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
   };
 
-  outputs = { self, nixpkgs}: 
+  outputs = { self, nixpkgs }:
     let
-      system = "x86_64-linux";
-
-      pkgs = import nixpkgs { 
-          inherit system; 
-          config.allowUnfree = true;
-          };
+      system = "x86_64-linux"; 
+      pkgs = nixpkgs.legacyPackages.${system};
     in
     {
       devShells.${system}.default = pkgs.mkShell {
-        packages = [
-            pkgs.docker
-            pkgs.wget
-            pkgs.ant
-            pkgs.jetbrains.datagrip
-            pkgs.zulu
+        packages = with pkgs; [
+          yq-go
+          neovim
+          zellij
+          htop
         ];
-      shellHook = ''
-          exec fish -C ' echo "project shell entered"'
+
+        shellHook = ''
+          echo "run bench to start the benchmark"
+          
+          # Your custom logging alias
+          alias bench='./benchmark.sh 2>&1 | tee benchmark.log'
         '';
       };
     };

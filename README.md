@@ -1,10 +1,19 @@
-This repo contains all code nessecery to run and benchmark sql and datalog engins
+# datalog-vs-sql-benchmark
 
-# Run Instructions
-## RecStep
-To run enter ./RecStep
-and execute ``` nix develop .# ```
+## configering
+* To configure what benchmarks to run add or remove benchmarks from the list in `config.toml`
+* To configure what databases to use add or remove databases form the list in `config.toml`
+* To add or remove files to run per database add or remove those to the benchmark file in `config/<benchmarkname>.toml`
 
-[!Note]
-> inside the flake.nix the line `exec fish -C ' . .venv/bin/activate.fish` should be changed to the correct activation script for your shell
-> the standard would be `exec bash -c ' . .venv/bin/activate`
+## running 
+make sure you have nix installed: if not see (installing nix)[https://nixos.org/download/]
+1. copy config/policy.json to ~/.config/containers/policy.json `mkdir -p ~/.config/containers && cp ./config/policy.json ~/.config/containers/policy.json`
+1. Enter the shell with `nix develop`
+1. run the benchmark with `bench` the first run might take long since all programs & containers need to be build and or installed 
+*Note: some benchmarks are running in containers: recstep, cedardb*
+
+## usage
+A benchmark will use a set of data aka a subfolder of data
+All data should be , seperated with a header
+
+

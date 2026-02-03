@@ -1,3 +1,8 @@
-.venv
-data
-bigdatalog_datasets.sh
+data/set1/*
+!data/set1/.gitkeep
+data/set2/*
+!data/set2/.gitkeep
+data/set3/*
+!data/set3/.gitkeep
+
+

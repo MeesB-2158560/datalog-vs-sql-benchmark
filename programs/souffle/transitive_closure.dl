@@ -1,0 +1,13 @@
+.decl Arc(x:number, y:number)
+.input Arc
+
+.decl Tc(x:number, y:number)
+.output Tc
+
+
+Tc(x, y) :- Arc(x, y).
+Tc(x, y) :- Tc(x, w), Arc(w, y).
+
+
+
+
