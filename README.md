@@ -13,8 +13,9 @@ make sure you have nix installed: if not see (installing nix)[https://nixos.org/
 *Note: some benchmarks are running in containers: recstep, cedardb*
 
 ## usage
-A benchmark will use a set of data aka a subfolder of data
-All data should use a `,` as seperator with a header
-generating data with GTgraph can be done with a script in the folder scripts/GTgraph
+* set the memory in programs/cedardb/flake.nix to a bit less than ram/0.45 and set Buffersize to ram 
+* A benchmark will use a set of data aka a subfolder of data
+* All data should use a `,` as seperator with a header
+* generating data with GTgraph can be done with a script in the folder scripts/GTgraph
 
 

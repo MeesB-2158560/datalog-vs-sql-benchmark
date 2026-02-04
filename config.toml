@@ -1,8 +1,11 @@
 benchmarks_to_run = [
  "./config/transitive_closure.toml"
 ]
-
 dbs_to_test = [
+    "cedardb",
+    "postgresql"
+]
+dbs_to_test1 = [
   "cedardb",
   "duckdb",
   "postgresql",

@@ -16,7 +16,7 @@
         IMAGE="docker.io/cedardb/cedardb:latest"
         PORT=5434
         PASSWORD="postgres"
-        
+
         # This directory persists on your host but we wipe its contents
         # so CedarDB always starts with a blank slate.
         DATA_DIR="$HOME/.cache/cedardb-bench-data"
@@ -24,16 +24,20 @@
 
         # 2. Cleanup: Stop the container but DON'T remove it
         cleanup() {
-          ${pkgs.podman}/bin/podman stop "$CONTAINER_NAME" >/dev/null 2>&1 || true
+            ${pkgs.podman}/bin/podman rm -f "$CONTAINER_NAME" >/dev/null 2>&1 || true
+#          ${pkgs.podman}/bin/podman stop "$CONTAINER_NAME" >/dev/null 2>&1 || true
         }
         trap cleanup EXIT
 
+#            --ulimit stack=67108864:67108864 \
         # 3. Wipe the data from the persistent mount point
         rm -rf "$DATA_DIR"/*
-
         # 4. Start or Create the container
         if ! ${pkgs.podman}/bin/podman ps -a --format "{{.Names}}" | grep -q "^$CONTAINER_NAME$"; then
           ${pkgs.podman}/bin/podman run --name "$CONTAINER_NAME" \
+            -e BUFFERSIZE="14G" \
+            -e WORKMEMSIZE="31G" \
+            --ulimit memlock=-1:-1 \
             -e CEDAR_PASSWORD="$PASSWORD" \
             -v "$DATA_DIR:/var/lib/cedardb" \
             -p $PORT:5432 \

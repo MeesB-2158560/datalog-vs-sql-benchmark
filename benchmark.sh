@@ -37,23 +37,23 @@ for benchmark in $benchmarks; do
 
             if [[ $db == "postgresql" ]]; then
                 cd "./execution/postgresql"
-                nix run . -- $programfiles
+                nix run path:. -- $programfiles
                 cd "../.."
             elif [[ $db == "duckdb" ]]; then
                 cd "./execution/duckdb"
-                nix run . -- $programfiles
+                nix run path:. -- $programfiles
                 cd "../.."
             elif [[ $db == "souffle" ]]; then
                 cd "./execution/souffle"
-                nix run . -- $programfiles
+                nix run path:. -- $programfiles
                 cd "../.."
            elif [[ $db == "cedardb" ]]; then
                 cd "./execution/cedardb"
-                nix run . -- $programfiles
+                nix run path:. -- $programfiles
                 cd "../.."
             elif [[ $db == "recstep" ]]; then
                 cd "./execution/recstep"
-                nix run . -- $programfiles $filename
+                nix run path:. -- $programfiles $filename
                 cd "../.."
             fi
         done

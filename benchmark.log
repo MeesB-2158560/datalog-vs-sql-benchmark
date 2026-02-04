@@ -2,90 +2,63 @@ Starting benchmark suite...
 ===
 [38;5;208mrunning cedardb benchmark on ./data/set1/G10K.csv[0m
 ===
-warning: Git tree '/home/mees/Documents/project' is dirty
-error: Path 'execution/cedardb' in the repository "/home/mees/Documents/project" is not tracked by Git.
+warning: creating lock file "/home/mees/Documents/project/execution/cedardb/flake.lock": 
+• Added input 'nixpkgs':
+    'github:NixOS/nixpkgs/e6eae2ee2110f3d31110d5c222cd395303343b08?narHash=sha256-KHFT9UWOF2yRPlAnSXQJh6uVcgNcWlFqqiAZ7OVlHNc%3D' (2026-02-03)
+this derivation will be built:
+  /nix/store/kj774ymvsc0xpfalvx50mm9xhanc75iq-run-cedar-bench.drv
+building '/nix/store/kj774ymvsc0xpfalvx50mm9xhanc75iq-run-cedar-bench.drv'...
+87cefeef67f1a2365676ec79daa21a5ee4ef2261a800e3d24c6a22831ab012ae
+--- Benchmarking: fromcsv_transitive_closure.sql ---
+DROP
+CREATE TABLE
+COPY 99805
 
-       To make it visible to Nix, run:
+real	0m0.060s
+user	0m0.013s
+sys	0m0.003s
+--- Benchmarking: transitive_closure.sql ---
+psql:transitive_closure.sql:8: ERROR:  unable to allocate 8449 kB memory
 
-       git -C "/home/mees/Documents/project" add "execution/cedardb"
+real	0m28.677s
+user	0m0.004s
+sys	0m0.007s
 ===
 [38;5;208mrunning cedardb benchmark on ./data/set1/G5K.csv[0m
 ===
-warning: Git tree '/home/mees/Documents/project' is dirty
-error: Path 'execution/cedardb' in the repository "/home/mees/Documents/project" is not tracked by Git.
+a49d6267f1d4c222efe43ccf99a94e2897c2cc1009fefadc732e61083fee9a04
+--- Benchmarking: fromcsv_transitive_closure.sql ---
+DROP
+CREATE TABLE
+COPY 25046
 
-       To make it visible to Nix, run:
+real	0m0.035s
+user	0m0.010s
+sys	0m0.004s
+--- Benchmarking: transitive_closure.sql ---
+  count   
+----------
+ 24730729
+(1 row)
 
-       git -C "/home/mees/Documents/project" add "execution/cedardb"
-===
-[38;5;208mrunning duckdb benchmark on ./data/set1/G10K.csv[0m
-===
-warning: Git tree '/home/mees/Documents/project' is dirty
-error: Path 'execution/duckdb' in the repository "/home/mees/Documents/project" is not tracked by Git.
 
-       To make it visible to Nix, run:
-
-       git -C "/home/mees/Documents/project" add "execution/duckdb"
-===
-[38;5;208mrunning duckdb benchmark on ./data/set1/G5K.csv[0m
-===
-warning: Git tree '/home/mees/Documents/project' is dirty
-error: Path 'execution/duckdb' in the repository "/home/mees/Documents/project" is not tracked by Git.
-
-       To make it visible to Nix, run:
-
-       git -C "/home/mees/Documents/project" add "execution/duckdb"
+real	0m48.939s
+user	0m0.007s
+sys	0m0.001s
 ===
 [38;5;208mrunning postgresql benchmark on ./data/set1/G10K.csv[0m
 ===
-warning: Git tree '/home/mees/Documents/project' is dirty
-error: Path 'execution/postgresql' in the repository "/home/mees/Documents/project" is not tracked by Git.
+warning: creating lock file "/home/mees/Documents/project/execution/postgresql/flake.lock": 
+• Added input 'nixpkgs':
+    'github:NixOS/nixpkgs/e6eae2ee2110f3d31110d5c222cd395303343b08?narHash=sha256-KHFT9UWOF2yRPlAnSXQJh6uVcgNcWlFqqiAZ7OVlHNc%3D' (2026-02-03)
+Starting Postgres on socket: /tmp/nix-shell-234596-442238541/nix-shell.rM5oU7/tmp.CZgfCTe1vz
+--- Benchmarking: fromcsv_transitive_closure.sql ---
+psql:fromcsv_transitive_closure.sql:1: NOTICE:  table "arc" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+COPY 99805
 
-       To make it visible to Nix, run:
-
-       git -C "/home/mees/Documents/project" add "execution/postgresql"
-===
-[38;5;208mrunning postgresql benchmark on ./data/set1/G5K.csv[0m
-===
-warning: Git tree '/home/mees/Documents/project' is dirty
-error: Path 'execution/postgresql' in the repository "/home/mees/Documents/project" is not tracked by Git.
-
-       To make it visible to Nix, run:
-
-       git -C "/home/mees/Documents/project" add "execution/postgresql"
-===
-[38;5;208mrunning recstep benchmark on ./data/set1/G10K.csv[0m
-===
-warning: Git tree '/home/mees/Documents/project' is dirty
-error: Path 'execution/recstep' in the repository "/home/mees/Documents/project" is not tracked by Git.
-
-       To make it visible to Nix, run:
-
-       git -C "/home/mees/Documents/project" add "execution/recstep"
-===
-[38;5;208mrunning recstep benchmark on ./data/set1/G5K.csv[0m
-===
-warning: Git tree '/home/mees/Documents/project' is dirty
-error: Path 'execution/recstep' in the repository "/home/mees/Documents/project" is not tracked by Git.
-
-       To make it visible to Nix, run:
-
-       git -C "/home/mees/Documents/project" add "execution/recstep"
-===
-[38;5;208mrunning souffle benchmark on ./data/set1/G10K.csv[0m
-===
-warning: Git tree '/home/mees/Documents/project' is dirty
-error: Path 'execution/souffle' in the repository "/home/mees/Documents/project" is not tracked by Git.
-
-       To make it visible to Nix, run:
-
-       git -C "/home/mees/Documents/project" add "execution/souffle"
-===
-[38;5;208mrunning souffle benchmark on ./data/set1/G5K.csv[0m
-===
-warning: Git tree '/home/mees/Documents/project' is dirty
-error: Path 'execution/souffle' in the repository "/home/mees/Documents/project" is not tracked by Git.
-
-       To make it visible to Nix, run:
-
-       git -C "/home/mees/Documents/project" add "execution/souffle"
+real	0m0.395s
+user	0m0.007s
+sys	0m0.006s
+--- Benchmarking: transitive_closure.sql ---
