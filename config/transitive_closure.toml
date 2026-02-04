@@ -1,5 +1,5 @@
 [general]
-dataName = "Arc.csv" 
+dataNames = ["Arc.csv"] 
 data = "set1"
 
 [recstep]
@@ -9,10 +9,10 @@ files = ["transitive_closure.datalog"]
 files = ["transitive_closure.dl"]
 
 [postgresql]
-files = ["fromcsv_transitive_closure.sql", "transitive_closure.sql"]
+files = ["fromcsv_set1.sql", "transitive_closure.sql"]
 
 [duckdb]
-files = ["fromcsv_transitive_closure.sql", "transitive_closure.sql"]
+files = ["fromcsv_set1.sql", "transitive_closure.sql"]
 
 [cedardb]
-files = ["fromcsv_transitive_closure.sql", "transitive_closure.sql"]
+files = ["fromcsv_set1.sql", "transitive_closure.sql"]

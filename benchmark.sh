@@ -7,7 +7,7 @@ benchmarks=$(yq '.benchmarks_to_run[]' config.toml)
 
 for benchmark in $benchmarks; do
     
-    filename=$(yq '.general.dataName' $benchmark)
+    filenames=($(yq '.general.dataNames[]' $benchmark))
     datadir="./data/$(yq '.general.data' $benchmark)"
 
     for db in $dbs_to_test; do
@@ -33,7 +33,18 @@ for benchmark in $benchmarks; do
             echo "==="
             echo -e "\e[38;5;208mrunning $db benchmark on $file\e[0m"
             echo "==="
-            cp "$file" "./execution/$db/$filename"
+            
+            if [ -f $file ]; then
+                cp "$file" "./execution/$db/${filenames[0]}"
+            
+            elif [ -d $file ]; then
+                $index=0
+                for file2 in "$file"/*; do
+                    echo "./execution/$db/${filenames[$index]}"
+                    cp "$file2" "./execution/$db/${filenames[$index]}"                    
+                    ((index++))
+                done
+            fi
 
             if [[ $db == "postgresql" ]]; then
                 cd "./execution/postgresql"
@@ -53,11 +64,11 @@ for benchmark in $benchmarks; do
                 cd "../.."
             elif [[ $db == "recstep" ]]; then
                 cd "./execution/recstep"
-                nix run path:. -- $programfiles $filename
+                nix run path:. -- $programfiles $filenames
                 cd "../.."
             fi
         done
-        rm -rf "./execution/$db/"*
+#        rm -rf "./execution/$db/"*
         touch "./execution/$db/.gitkeep"
 
     done
