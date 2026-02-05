@@ -1,0 +1,11 @@
+.decl Arc(x:number, y:number)
+.input Arc
+
+.decl NullEdge(x:number, y:number)
+.input NullEdge
+
+.decl Null(x:number, y:number)
+.output Null
+
+Null(x, y) :- NullEdge(x, y).
+Null(x, y) :- Null(x, w), Arc(w, y).

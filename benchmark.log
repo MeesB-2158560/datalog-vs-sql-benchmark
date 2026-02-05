@@ -1,64 +1,166 @@
 Starting benchmark suite...
 ===
-[38;5;208mrunning cedardb benchmark on ./data/set1/G10K.csv[0m
+[38;5;208mrunning cedardb benchmark on ./data/set3/mm[0m
 ===
-warning: creating lock file "/home/mees/Documents/project/execution/cedardb/flake.lock": 
-• Added input 'nixpkgs':
-    'github:NixOS/nixpkgs/e6eae2ee2110f3d31110d5c222cd395303343b08?narHash=sha256-KHFT9UWOF2yRPlAnSXQJh6uVcgNcWlFqqiAZ7OVlHNc%3D' (2026-02-03)
-this derivation will be built:
-  /nix/store/kj774ymvsc0xpfalvx50mm9xhanc75iq-run-cedar-bench.drv
-building '/nix/store/kj774ymvsc0xpfalvx50mm9xhanc75iq-run-cedar-bench.drv'...
-87cefeef67f1a2365676ec79daa21a5ee4ef2261a800e3d24c6a22831ab012ae
---- Benchmarking: fromcsv_transitive_closure.sql ---
+d0ded7337127d85bf2673e1a5110fdefc834528d23a40de5bc267a7c8679d699
+--- Benchmarking: fromcsv_set3.sql ---
+DROP
 DROP
 CREATE TABLE
-COPY 99805
+CREATE TABLE
+COPY 99
+COPY 99
 
-real	0m0.060s
+real	0m0.038s
 user	0m0.013s
-sys	0m0.003s
---- Benchmarking: transitive_closure.sql ---
-psql:transitive_closure.sql:8: ERROR:  unable to allocate 8449 kB memory
-
-real	0m28.677s
-user	0m0.004s
-sys	0m0.007s
-===
-[38;5;208mrunning cedardb benchmark on ./data/set1/G5K.csv[0m
-===
-a49d6267f1d4c222efe43ccf99a94e2897c2cc1009fefadc732e61083fee9a04
---- Benchmarking: fromcsv_transitive_closure.sql ---
-DROP
-CREATE TABLE
-COPY 25046
-
-real	0m0.035s
-user	0m0.010s
-sys	0m0.004s
---- Benchmarking: transitive_closure.sql ---
-  count   
-----------
- 24730729
+sys	0m0.006s
+--- Benchmarking: context-sensitive-dataflow-analysis.sql ---
+ count 
+-------
+   284
 (1 row)
 
 
-real	0m48.939s
-user	0m0.007s
-sys	0m0.001s
+real	0m0.020s
+user	0m0.004s
+sys	0m0.005s
 ===
-[38;5;208mrunning postgresql benchmark on ./data/set1/G10K.csv[0m
+[38;5;208mrunning duckdb benchmark on ./data/set3/mm[0m
 ===
-warning: creating lock file "/home/mees/Documents/project/execution/postgresql/flake.lock": 
-• Added input 'nixpkgs':
-    'github:NixOS/nixpkgs/e6eae2ee2110f3d31110d5c222cd395303343b08?narHash=sha256-KHFT9UWOF2yRPlAnSXQJh6uVcgNcWlFqqiAZ7OVlHNc%3D' (2026-02-03)
-Starting Postgres on socket: /tmp/nix-shell-234596-442238541/nix-shell.rM5oU7/tmp.CZgfCTe1vz
---- Benchmarking: fromcsv_transitive_closure.sql ---
-psql:fromcsv_transitive_closure.sql:1: NOTICE:  table "arc" does not exist, skipping
+
+real	0m0.033s
+user	0m0.015s
+sys	0m0.008s
+┌──────────────┐
+│ count_star() │
+│    int64     │
+├──────────────┤
+│          284 │
+└──────────────┘
+
+real	0m0.021s
+user	0m0.013s
+sys	0m0.009s
+===
+[38;5;208mrunning postgresql benchmark on ./data/set3/mm[0m
+===
+Starting Postgres on socket: /tmp/nix-shell.nV7b9H/tmp.bsqAfqa6BM
+--- Benchmarking: fromcsv_set3.sql ---
+psql:fromcsv_set3.sql:1: NOTICE:  table "arc" does not exist, skipping
+DROP TABLE
+psql:fromcsv_set3.sql:2: NOTICE:  table "nulledge" does not exist, skipping
 DROP TABLE
 CREATE TABLE
-COPY 99805
+CREATE TABLE
+COPY 99
+COPY 99
 
-real	0m0.395s
+real	0m0.032s
+user	0m0.002s
+sys	0m0.008s
+--- Benchmarking: context-sensitive-dataflow-analysis.sql ---
+ count 
+-------
+   284
+(1 row)
+
+
+real	0m0.019s
+user	0m0.001s
+sys	0m0.005s
+Stopping PostgreSQL and cleaning up...
+===
+[38;5;208mrunning recstep benchmark on ./data/set3/mm[0m
+===
+Checking/Building RecStep image...
+STEP 1/8: FROM docker.io/library/ubuntu:18.04
+STEP 2/8: ENV DEBIAN_FRONTEND=noninteractive
+--> Using cache 90e015d3b103007f3b4335ec9572a1b15c4a79a53ec29914ddf3a7875ba00798
+--> 90e015d3b103
+STEP 3/8: RUN apt update && apt install -y     curl     wget     vim     git     software-properties-common     && rm -rf /var/lib/apt/lists/*
+--> Using cache 6dd34f51d1d971661b4597432b7b97c30b6902fdce21ff79afd6f44ccf7d0786
+--> 6dd34f51d1d9
+STEP 4/8: WORKDIR /app
+--> Using cache 4193189215d473d141f97dfc4a506c2ae3b041252bf76c8740c5afe9a66e4f49
+--> 4193189215d4
+STEP 5/8: COPY setup.sh .
+--> Using cache a60a5b5c7af4bd120fc5465731e038afb50d2f34c19893fd6629f4161a2a8754
+--> a60a5b5c7af4
+STEP 6/8: RUN chmod +x ./setup.sh
+--> Using cache 4df3b326ed99b3fa264470c2923c72b6ca8e9f05f3ebfa37df1cb95c7790b989
+--> 4df3b326ed99
+STEP 7/8: RUN ./setup.sh
+--> Using cache a1705850f8bdb3da8bab2bcb8704704ee4bec0074efa5f68533c723f63d42991
+--> a1705850f8bd
+STEP 8/8: CMD ["/bin/bash"]
+--> Using cache 1b0528b0919fdc530debbd32ca8f487788e7309d2e4dbc0de78a09dd7120f5be
+COMMIT recstep-auto
+--> 1b0528b0919f
+Successfully tagged localhost/recstep-auto:latest
+1b0528b0919fdc530debbd32ca8f487788e7309d2e4dbc0de78a09dd7120f5be
+Initializing container...
+e4bfc3982771ec24a3b94f7a5676a7d46a1319f9efff060abab66d90719991cd
+Waiting for environment readiness...
+ Ready.
+Uploaded: NullEdge.csv
+Uploaded: Arc.csv
+Starting Warmup (Standard RecStep procedure)...
+Running Main Benchmark...
+EDB_DECL:
+Arc(x int, y int)
+NullEdge(x int, y int)
+
+IDB_DECL:
+Noll(x int, y int)
+
+RULE_DECL:
+0: Noll(x, y) :- NullEdge(x, y).
+1: Noll(x, y) :- Noll(x, w), Arc(w, y).
+
+DEPENDENCY_GRAPH: 
+
+rule 0: set()
+rule 1: {0, 1}
+Number of the rule strongly connected components (rscc): 2
+
+rule strongly connected components in reverse evaluation order: 
+<rscc index>: <rscc key> - <indices of rules>
+
+rscc 0: 1-[1]
+rscc 1: 0-[0]
+
+No directed cycle with a negative edge being detected:
+The Datalog program is stratifiable
+
+Rule Groups (in evaluation order):
+
+rule indices: [0]
+Noll(x, y) :- NullEdge(x, y).
+
+rule indices: [1]
+Noll(x, y) :- Noll(x, w), Arc(w, y).
+
+Initiliazing LPA logger......
+Starting Quickstep with 40 worker thread(s) and a 10.72 GB buffer pool.
+--num_workers is 40, but only specified 0 CPU affinities with --worker_affinities. 40 workers will be unaffinitized.
+
+real	0m2.559s
+user	0m0.024s
+sys	0m0.026s
+Pulling results to host...
+Success. CSV files are in the current directory.
+===
+[38;5;208mrunning souffle benchmark on ./data/set3/mm[0m
+===
+--- Converting CSV files to .fact ---
+Converting Arc.csv...
+Conversion complete: Arc.csv -> Arc.facts
+Converting NullEdge.csv...
+Conversion complete: NullEdge.csv -> NullEdge.facts
+--- Benchmarking Soufflé: context-sensitive-dataflow-analysis.dl ---
+
+real	0m0.012s
 user	0m0.007s
-sys	0m0.006s
---- Benchmarking: transitive_closure.sql ---
+sys	0m0.005s
+--- Benchmarking Complete ---
+Cleaning up .fact files and /tmp/nix-shell.nV7b9H/tmp.vbnoaJAwKM...

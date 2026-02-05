@@ -1,0 +1,10 @@
+EDB_DECL:
+Arc(x int, y int)
+NullEdge(x int, y int)
+
+IDB_DECL:
+Noll(x int, y int)
+
+RULE_DECL:
+Noll(x, y) :- NullEdge(x, y).
+Noll(x, y) :- Noll(x, w), Arc(w, y).

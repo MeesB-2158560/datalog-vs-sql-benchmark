@@ -17,9 +17,11 @@
           neovim
           zellij
           htop
+          wget
         ];
 
         shellHook = ''
+          source .env
           echo "run bench to start the benchmark"
           
           # Your custom logging alias

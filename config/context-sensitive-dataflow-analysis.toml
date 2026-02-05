@@ -1,0 +1,18 @@
+[general]
+dataNames = ["NullEdge.csv", "Arc.csv"]
+data = "set3"
+
+[recstep]
+files = ["context-sensitive-dataflow-analysis.datalog"]
+
+[souffle]
+files = ["context-sensitive-dataflow-analysis.dl"]
+
+[postgresql]
+files = ["fromcsv_set3.sql", "context-sensitive-dataflow-analysis.sql"]
+
+[duckdb]
+files = ["fromcsv_set3.sql", "context-sensitive-dataflow-analysis.sql"]
+
+[cedardb]
+files = ["fromcsv_set3.sql", "context-sensitive-dataflow-analysis.sql"]
