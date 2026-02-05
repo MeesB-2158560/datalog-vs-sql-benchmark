@@ -1,0 +1,21 @@
+Starting benchmark suite...
+===
+[38;5;208mrunning duckdb benchmark on ./data/set3/mm[0m
+===
+./benchmark.sh: line 41: =0: command not found
+./execution/duckdb/NullEdge.csv
+./execution/duckdb/Arc.csv
+
+real	0m0.306s
+user	0m1.175s
+sys	0m0.095s
+┌──────────────┐
+│ count_star() │
+│    int64     │
+├──────────────┤
+│       165366 │
+└──────────────┘
+
+real	0m0.091s
+user	0m0.122s
+sys	0m0.022s

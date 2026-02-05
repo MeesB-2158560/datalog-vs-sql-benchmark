@@ -6,6 +6,7 @@ dbs_to_test=$(yq '.dbs_to_test[]' config.toml)
 benchmarks=$(yq '.benchmarks_to_run[]' config.toml)
 
 for benchmark in $benchmarks; do
+    
     filenames=($(yq '.general.dataNames[]' $benchmark))
     datadir="./data/$(yq '.general.data' $benchmark)"
 
@@ -38,6 +39,7 @@ for benchmark in $benchmarks; do
             
             elif [ -d $file ]; then
                 index=0
+                for file2 in "$file"/*; do
                 for file2 in "$file"/*; do
                     cp "$file2" "./execution/$db/${filenames[$index]}"                    
                     ((index++))
