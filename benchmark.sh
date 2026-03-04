@@ -40,7 +40,6 @@ for benchmark in $benchmarks; do
             elif [ -d $file ]; then
                 index=0
                 for file2 in "$file"/*; do
-                for file2 in "$file"/*; do
                     cp "$file2" "./execution/$db/${filenames[$index]}"                    
                     ((index++))
                 done
