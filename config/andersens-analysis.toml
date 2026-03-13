@@ -1,0 +1,18 @@
+[general]
+dataNames = ["Arc.csv"] 
+data = "set1"
+
+[recstep]
+files = ["transitive_closure.datalog"]
+
+[souffle]
+files = ["transitive_closure.dl"]
+
+[postgresql]
+files = ["fromcsv_set1.sql", "transitive_closure.sql"]
+
+[duckdb]
+files = ["fromcsv_set1.sql", "transitive_closure.sql"]
+
+[cedardb]
+files = ["fromcsv_andersens_analysis.sql", "andersens_analysis.sql"]

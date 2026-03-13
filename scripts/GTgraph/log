@@ -3,7 +3,7 @@ Graph Generator Parameters
 
 **************************
 GRAPH_MODEL		: 0
-n			: 10000
+n			: 500
 p			: 0.001000
 m			: 100000000
 SELF_LOOPS		: 0
@@ -13,6 +13,6 @@ STORE_IN_MEMORY		: 1
 WRITE_TO_FILE		: 1
 SORT_EDGELISTS		: 1
 SORT_TYPE	        : 0
-OUTFILE			: data/G10K
+OUTFILE			: data/G5H
 LOGFILE			: log
 
