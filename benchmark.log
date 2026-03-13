@@ -1,103 +1,5 @@
 Starting benchmark suite...
-===
-[38;5;208mrunning cedardb benchmark on ./data/set1/G5H.csv[0m
-===
-unpacking 'github:NixOS/nixpkgs/fe416aaedd397cacb33a610b33d60ff2b431b127' into the Git cache...
-warning: creating lock file "/home/mees/Documents/project/execution/cedardb/flake.lock": 
-• Added input 'nixpkgs':
-    'github:NixOS/nixpkgs/fe416aaedd397cacb33a610b33d60ff2b431b127?narHash=sha256-b/GV2ysM8mKHhinse2wz%2BuP37epUrSE%2BsAKXy/xvBY4%3D' (2026-03-12)
-this derivation will be built:
-  /nix/store/fx0zld745v1lgs2y1hprf9y5h8mychgx-run-cedar-bench.drv
-these 2 paths will be fetched (6.07 MiB download, 24.01 MiB unpacked):
-  /nix/store/ykvag2qla5kf1jcf8jlpjgsy79xns0cp-postgresql-17.9
-  /nix/store/2f2ixpn0qsdxpq4q20kvnn64alnm48dv-postgresql-17.9-lib
-copying path '/nix/store/2f2ixpn0qsdxpq4q20kvnn64alnm48dv-postgresql-17.9-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/ykvag2qla5kf1jcf8jlpjgsy79xns0cp-postgresql-17.9' from 'https://cache.nixos.org'...
-building '/nix/store/fx0zld745v1lgs2y1hprf9y5h8mychgx-run-cedar-bench.drv'...
-7aaccd174e7535c2c532983652bf612e660c1552b6983f447856241cfa2c7434
---- Benchmarking: fromcsv_set1.sql ---
-DROP
-CREATE TABLE
-COPY 249
-
-real	0m0.037s
-user	0m0.007s
-sys	0m0.010s
---- Benchmarking: transitive_closure.sql ---
- count 
--------
-   450
-(1 row)
-
-
-real	0m0.020s
-user	0m0.005s
-sys	0m0.004s
-===
-[38;5;208mrunning cedardb benchmark on ./data/set1/G5K.csv[0m
-===
-1419e21030c1b194f26397402a14cdffe880e386656216b5fd90836335f96672
---- Benchmarking: fromcsv_set1.sql ---
-DROP
-CREATE TABLE
-COPY 25046
-
-real	0m0.040s
-user	0m0.011s
-sys	0m0.006s
---- Benchmarking: transitive_closure.sql ---
-  count   
-----------
- 24730729
-(1 row)
-
-
-real	0m9.231s
-user	0m0.006s
-sys	0m0.004s
-===
-[38;5;208mrunning duckdb benchmark on ./data/set1/G5H.csv[0m
-===
-warning: creating lock file "/home/mees/Documents/project/execution/duckdb/flake.lock": 
-• Added input 'nixpkgs':
-    'github:NixOS/nixpkgs/fe416aaedd397cacb33a610b33d60ff2b431b127?narHash=sha256-b/GV2ysM8mKHhinse2wz%2BuP37epUrSE%2BsAKXy/xvBY4%3D' (2026-03-12)
-this derivation will be built:
-  /nix/store/qkpvzdhxf356h91k5aykma4ab9h8jywx-run-duck-bench.drv
-this path will be fetched (14.37 MiB download, 62.21 MiB unpacked):
-  /nix/store/vik50i0qzdmkkxwdfl9p797mssjfpa07-duckdb-1.4.4
-copying path '/nix/store/vik50i0qzdmkkxwdfl9p797mssjfpa07-duckdb-1.4.4' from 'https://cache.nixos.org'...
-building '/nix/store/qkpvzdhxf356h91k5aykma4ab9h8jywx-run-duck-bench.drv'...
-
-real	0m0.046s
-user	0m0.021s
-sys	0m0.007s
-┌──────────────┐
-│ count_star() │
-│    int64     │
-├──────────────┤
-│          450 │
-└──────────────┘
-
-real	0m0.022s
-user	0m0.012s
-sys	0m0.012s
-===
-[38;5;208mrunning duckdb benchmark on ./data/set1/G5K.csv[0m
-===
-
-real	0m0.036s
-user	0m0.020s
-sys	0m0.011s
-┌──────────────┐
-│ count_star() │
-│    int64     │
-├──────────────┤
-│     24730729 │
-└──────────────┘
-
-real	0m20.700s
-user	0m21.367s
-sys	0m1.820s
+postgresql
 ===
 [38;5;208mrunning postgresql benchmark on ./data/set1/G5H.csv[0m
 ===
@@ -105,275 +7,146 @@ warning: creating lock file "/home/mees/Documents/project/execution/postgresql/f
 • Added input 'nixpkgs':
     'github:NixOS/nixpkgs/fe416aaedd397cacb33a610b33d60ff2b431b127?narHash=sha256-b/GV2ysM8mKHhinse2wz%2BuP37epUrSE%2BsAKXy/xvBY4%3D' (2026-03-12)
 this derivation will be built:
-  /nix/store/dwsb8j7q2l3v89bmx2yqrvwr4dbgn2pb-run-pg-bench.drv
-building '/nix/store/dwsb8j7q2l3v89bmx2yqrvwr4dbgn2pb-run-pg-bench.drv'...
-Starting Postgres on socket: /tmp/nix-shell.o535BZ/tmp.UJx9qziClO
---- Benchmarking: fromcsv_set1.sql ---
+  /nix/store/jvb6q3jvm3gzpp5cp2x3n1bqp048hls3-pg-run.drv
+building '/nix/store/jvb6q3jvm3gzpp5cp2x3n1bqp048hls3-pg-run.drv'...
+INFO:    Using cached SIF image
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+The files belonging to this database system will be owned by user "mees".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... CET
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... sh: locale: not found
+2026-03-13 19:54:18.564 CET [26279] WARNING:  no usable system locales were found
+ok
+syncing data to disk ... ok
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2026-03-13 19:54:18.992 CET [26284] LOG:  starting PostgreSQL 16.13 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-03-13 19:54:18.992 CET [26284] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-03-13 19:54:18.992 CET [26284] LOG:  listening on IPv6 address "::", port 5432
+2026-03-13 19:54:18.995 CET [26284] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-03-13 19:54:18.999 CET [26287] LOG:  database system was shut down at 2026-03-13 19:54:18 CET
+2026-03-13 19:54:19.003 CET [26284] LOG:  database system is ready to accept connections
+ done
+server started
+2026-03-13 19:54:19.085 CET [26292] FATAL:  database "mees" does not exist
+/var/run/postgresql:5432 - accepting connections
+--- Executing fromcsv_set1.sql ---
 psql:fromcsv_set1.sql:1: NOTICE:  table "arc" does not exist, skipping
 DROP TABLE
 CREATE TABLE
 COPY 249
 
-real	0m0.025s
-user	0m0.002s
+real	0m0.058s
+user	0m0.003s
 sys	0m0.007s
---- Benchmarking: transitive_closure.sql ---
+--- Executing transitive_closure.sql ---
  count 
 -------
    450
 (1 row)
 
 
-real	0m0.018s
-user	0m0.003s
-sys	0m0.003s
-Stopping PostgreSQL and cleaning up...
+real	0m0.023s
+user	0m0.002s
+sys	0m0.007s
+INFO:    Terminating squashfuse_ll after timeout
+INFO:    Timeouts can be caused by a running background process
+Cleaning up...
+INFO:    Using cached SIF image
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+waiting for server to shut down....2026-03-13 19:54:20.295 CET [26284] LOG:  received fast shutdown request
+2026-03-13 19:54:20.297 CET [26284] LOG:  aborting any active transactions
+2026-03-13 19:54:20.301 CET [26284] LOG:  background worker "logical replication launcher" (PID 26290) exited with exit code 1
+2026-03-13 19:54:20.301 CET [26285] LOG:  shutting down
+2026-03-13 19:54:20.302 CET [26285] LOG:  checkpoint starting: shutdown immediate
+2026-03-13 19:54:20.313 CET [26285] LOG:  checkpoint complete: wrote 27 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.004 s, total=0.013 s; sync files=22, longest=0.002 s, average=0.001 s; distance=102 kB, estimate=102 kB; lsn=0/150B3D0, redo lsn=0/150B3D0
+2026-03-13 19:54:20.317 CET [26284] LOG:  database system is shut down
+ done
+server stopped
 ===
 [38;5;208mrunning postgresql benchmark on ./data/set1/G5K.csv[0m
 ===
-Starting Postgres on socket: /tmp/nix-shell.o535BZ/tmp.HPbRw1hCKa
---- Benchmarking: fromcsv_set1.sql ---
-psql:fromcsv_set1.sql:1: NOTICE:  table "arc" does not exist, skipping
+INFO:    Using cached SIF image
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+waiting for server to start....2026-03-13 19:54:22.408 CET [26423] LOG:  starting PostgreSQL 16.13 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-03-13 19:54:22.408 CET [26423] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-03-13 19:54:22.408 CET [26423] LOG:  listening on IPv6 address "::", port 5432
+2026-03-13 19:54:22.410 CET [26423] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-03-13 19:54:22.416 CET [26426] LOG:  database system was shut down at 2026-03-13 19:54:20 CET
+2026-03-13 19:54:22.422 CET [26423] LOG:  database system is ready to accept connections
+ done
+server started
+2026-03-13 19:54:22.471 CET [26431] FATAL:  database "mees" does not exist
+/var/run/postgresql:5432 - accepting connections
+--- Executing fromcsv_set1.sql ---
 DROP TABLE
 CREATE TABLE
 COPY 25046
 
-real	0m0.050s
-user	0m0.005s
+real	0m0.080s
+user	0m0.006s
 sys	0m0.005s
---- Benchmarking: transitive_closure.sql ---
+--- Executing transitive_closure.sql ---
   count   
 ----------
  24730729
 (1 row)
 
 
-real	0m52.025s
-user	0m0.002s
+real	0m49.915s
+user	0m0.003s
 sys	0m0.001s
-Stopping PostgreSQL and cleaning up...
-===
-[38;5;208mrunning recstep benchmark on ./data/set1/G5H.csv[0m
-===
-warning: creating lock file "/home/mees/Documents/project/execution/recstep/flake.lock": 
-• Added input 'nixpkgs':
-    'github:NixOS/nixpkgs/fe416aaedd397cacb33a610b33d60ff2b431b127?narHash=sha256-b/GV2ysM8mKHhinse2wz%2BuP37epUrSE%2BsAKXy/xvBY4%3D' (2026-03-12)
-this derivation will be built:
-  /nix/store/y5z67n8rvmyfkq04g80qd4jxa5ji5ril-run-recstep.drv
-building '/nix/store/y5z67n8rvmyfkq04g80qd4jxa5ji5ril-run-recstep.drv'...
-Checking/Building RecStep image...
-STEP 1/8: FROM docker.io/library/ubuntu:18.04
-STEP 2/8: ENV DEBIAN_FRONTEND=noninteractive
---> Using cache 90e015d3b103007f3b4335ec9572a1b15c4a79a53ec29914ddf3a7875ba00798
---> 90e015d3b103
-STEP 3/8: RUN apt update && apt install -y     curl     wget     vim     git     software-properties-common     && rm -rf /var/lib/apt/lists/*
---> Using cache 6dd34f51d1d971661b4597432b7b97c30b6902fdce21ff79afd6f44ccf7d0786
---> 6dd34f51d1d9
-STEP 4/8: WORKDIR /app
---> Using cache 4193189215d473d141f97dfc4a506c2ae3b041252bf76c8740c5afe9a66e4f49
---> 4193189215d4
-STEP 5/8: COPY setup.sh .
---> Using cache a60a5b5c7af4bd120fc5465731e038afb50d2f34c19893fd6629f4161a2a8754
---> a60a5b5c7af4
-STEP 6/8: RUN chmod +x ./setup.sh
---> Using cache 4df3b326ed99b3fa264470c2923c72b6ca8e9f05f3ebfa37df1cb95c7790b989
---> 4df3b326ed99
-STEP 7/8: RUN ./setup.sh
---> Using cache a1705850f8bdb3da8bab2bcb8704704ee4bec0074efa5f68533c723f63d42991
---> a1705850f8bd
-STEP 8/8: CMD ["/bin/bash"]
---> Using cache 1b0528b0919fdc530debbd32ca8f487788e7309d2e4dbc0de78a09dd7120f5be
-COMMIT recstep-auto
---> 1b0528b0919f
-Successfully tagged localhost/recstep-auto:latest
-1b0528b0919fdc530debbd32ca8f487788e7309d2e4dbc0de78a09dd7120f5be
-Initializing container...
-f0d3611e6bb9df7d97ba2faac43244a261b1a9ee42e0477ecf3d313273edb0ee
-Waiting for environment readiness...
- Ready.
-Uploaded: Arc.csv
-Starting Warmup (Standard RecStep procedure)...
-Running Main Benchmark...
-EDB_DECL:
-Arc(x int, y int)
-
-IDB_DECL:
-Tc(x int, y int)
-
-RULE_DECL:
-0: Tc(x, y) :- Arc(x, y).
-1: Tc(x, y) :- Tc(x, w), Arc(w, y).
-
-DEPENDENCY_GRAPH: 
-
-rule 0: set()
-rule 1: {0, 1}
-Number of the rule strongly connected components (rscc): 2
-
-rule strongly connected components in reverse evaluation order: 
-<rscc index>: <rscc key> - <indices of rules>
-
-rscc 0: 1-[1]
-rscc 1: 0-[0]
-
-No directed cycle with a negative edge being detected:
-The Datalog program is stratifiable
-
-Rule Groups (in evaluation order):
-
-rule indices: [0]
-Tc(x, y) :- Arc(x, y).
-
-rule indices: [1]
-Tc(x, y) :- Tc(x, w), Arc(w, y).
-
-Initiliazing LPA logger......
-Starting Quickstep with 40 worker thread(s) and a 10.72 GB buffer pool.
---num_workers is 40, but only specified 0 CPU affinities with --worker_affinities. 40 workers will be unaffinitized.
-
-real	0m1.874s
-user	0m0.030s
-sys	0m0.016s
-Pulling results to host...
-Success. CSV files are in the current directory.
-===
-[38;5;208mrunning recstep benchmark on ./data/set1/G5K.csv[0m
-===
-Checking/Building RecStep image...
-STEP 1/8: FROM docker.io/library/ubuntu:18.04
-STEP 2/8: ENV DEBIAN_FRONTEND=noninteractive
---> Using cache 90e015d3b103007f3b4335ec9572a1b15c4a79a53ec29914ddf3a7875ba00798
---> 90e015d3b103
-STEP 3/8: RUN apt update && apt install -y     curl     wget     vim     git     software-properties-common     && rm -rf /var/lib/apt/lists/*
---> Using cache 6dd34f51d1d971661b4597432b7b97c30b6902fdce21ff79afd6f44ccf7d0786
---> 6dd34f51d1d9
-STEP 4/8: WORKDIR /app
---> Using cache 4193189215d473d141f97dfc4a506c2ae3b041252bf76c8740c5afe9a66e4f49
---> 4193189215d4
-STEP 5/8: COPY setup.sh .
---> Using cache a60a5b5c7af4bd120fc5465731e038afb50d2f34c19893fd6629f4161a2a8754
---> a60a5b5c7af4
-STEP 6/8: RUN chmod +x ./setup.sh
---> Using cache 4df3b326ed99b3fa264470c2923c72b6ca8e9f05f3ebfa37df1cb95c7790b989
---> 4df3b326ed99
-STEP 7/8: RUN ./setup.sh
---> Using cache a1705850f8bdb3da8bab2bcb8704704ee4bec0074efa5f68533c723f63d42991
---> a1705850f8bd
-STEP 8/8: CMD ["/bin/bash"]
---> Using cache 1b0528b0919fdc530debbd32ca8f487788e7309d2e4dbc0de78a09dd7120f5be
-COMMIT recstep-auto
---> 1b0528b0919f
-Successfully tagged localhost/recstep-auto:latest
-1b0528b0919fdc530debbd32ca8f487788e7309d2e4dbc0de78a09dd7120f5be
-Initializing container...
-eca4117e66abd55cf0c915d507d4ae922f55a3620da363461dc0e8467b9dba49
-Waiting for environment readiness...
- Ready.
-Uploaded: Arc.csv
-Starting Warmup (Standard RecStep procedure)...
-Running Main Benchmark...
-EDB_DECL:
-Arc(x int, y int)
-
-IDB_DECL:
-Tc(x int, y int)
-
-RULE_DECL:
-0: Tc(x, y) :- Arc(x, y).
-1: Tc(x, y) :- Tc(x, w), Arc(w, y).
-
-DEPENDENCY_GRAPH: 
-
-rule 0: set()
-rule 1: {0, 1}
-Number of the rule strongly connected components (rscc): 2
-
-rule strongly connected components in reverse evaluation order: 
-<rscc index>: <rscc key> - <indices of rules>
-
-rscc 0: 1-[1]
-rscc 1: 0-[0]
-
-No directed cycle with a negative edge being detected:
-The Datalog program is stratifiable
-
-Rule Groups (in evaluation order):
-
-rule indices: [0]
-Tc(x, y) :- Arc(x, y).
-
-rule indices: [1]
-Tc(x, y) :- Tc(x, w), Arc(w, y).
-
-Initiliazing LPA logger......
-
-real	1m15.419s
-user	0m0.088s
-sys	0m0.073s
-Pulling results to host...
-Success. CSV files are in the current directory.
+INFO:    Terminating squashfuse_ll after timeout
+INFO:    Timeouts can be caused by a running background process
+Cleaning up...
+INFO:    Using cached SIF image
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+waiting for server to shut down....2026-03-13 19:55:13.587 CET [26423] LOG:  received fast shutdown request
+2026-03-13 19:55:13.594 CET [26423] LOG:  aborting any active transactions
+2026-03-13 19:55:13.597 CET [26423] LOG:  background worker "logical replication launcher" (PID 26429) exited with exit code 1
+2026-03-13 19:55:13.597 CET [26424] LOG:  shutting down
+2026-03-13 19:55:13.598 CET [26424] LOG:  checkpoint starting: shutdown immediate
+2026-03-13 19:55:13.613 CET [26424] LOG:  checkpoint complete: wrote 200 buffers (1.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.005 s, total=0.016 s; sync files=27, longest=0.002 s, average=0.001 s; distance=945 kB, estimate=945 kB; lsn=0/15F7B68, redo lsn=0/15F7B68
+2026-03-13 19:55:13.617 CET [26423] LOG:  database system is shut down
+ done
+server stopped
+souffle
 ===
 [38;5;208mrunning souffle benchmark on ./data/set1/G5H.csv[0m
 ===
 warning: creating lock file "/home/mees/Documents/project/execution/souffle/flake.lock": 
 • Added input 'nixpkgs':
     'github:NixOS/nixpkgs/fe416aaedd397cacb33a610b33d60ff2b431b127?narHash=sha256-b/GV2ysM8mKHhinse2wz%2BuP37epUrSE%2BsAKXy/xvBY4%3D' (2026-03-12)
-this derivation will be built:
-  /nix/store/cidlz4brwbgahg01wlaqicw7clzh6763-run-souffle-bench.drv
-these 21 paths will be fetched (73.02 MiB download, 337.71 MiB unpacked):
-  /nix/store/9nmzd62x45ayp4vmswvn6z45h6bzrsla-binutils-2.44
-  /nix/store/3nlzlnpqa7fsbx4f0sdd642cjw4rysa6-binutils-2.44-lib
-  /nix/store/4yi6jj75bb5hhdzpzlxfyf69d35wsf2x-binutils-wrapper-2.44
-  /nix/store/harqqq4p37lpfj0h57xnwcag9ls0d2fs-expand-response-params
-  /nix/store/sca0pf46jmxva40qahkcwys5c1lvk6n2-gcc-15.2.0
-  /nix/store/kbw2j1vag664b3sj3rjwz9v53cqx87sb-gcc-wrapper-15.2.0
-  /nix/store/j8irrc0mpx029dw0rmadsjylg7h31ync-glibc-2.42-51-dev
-  /nix/store/njcs5bsgvn7qdzfr7kxjvn0fq8y6i4ys-gmp-6.3.0
-  /nix/store/p69faj0lr3lqljvrnybmkpxw18skfqlf-isl-0.20
-  /nix/store/xff3v3hj0slzkxhksrsrscva5scf35an-libffi-3.5.2-dev
-  /nix/store/r9kx65g5cjf1ifsrh6b02y8jsvjprk36-libmpc-1.3.1
-  /nix/store/25h01lplynxf9s0yh75brdhxzcjv4kzp-linux-headers-6.18.7
-  /nix/store/5z8f64rqr1khgk1vm1amqpz1a9gjr384-mcpp-2.7.2.3
-  /nix/store/y9xh8dxxbi6ss7mawx5glgazslii4f63-mpfr-4.2.2
-  /nix/store/f1ahhmizr4qi79k2hh0aaryrzzjivf0h-ncurses-6.6-dev
-  /nix/store/ahx5hpih726wrrf763x9na9s0kvgbkcg-ncurses-6.6-man
-  /nix/store/3b7fawa8vx17fvzg4xzpf2yr18lwqs9k-souffle-2.5
-  /nix/store/k87a0gv4hg1zmm8j5d3ffmxyvhr13i41-sqlite-3.51.2-bin
-  /nix/store/5j4mx4vckmmms2spy8x8kqjxcb12kpf5-sqlite-3.51.2-dev
-  /nix/store/87y9237m9c9m9mxk9ajwdfmn78vz6w2y-zlib-1.3.1-dev
-  /nix/store/njwanmygmqc5vdhx22mnipiihqp39ysr-zlib-1.3.1-static
-copying path '/nix/store/ahx5hpih726wrrf763x9na9s0kvgbkcg-ncurses-6.6-man' from 'https://cache.nixos.org'...
-copying path '/nix/store/njwanmygmqc5vdhx22mnipiihqp39ysr-zlib-1.3.1-static' from 'https://cache.nixos.org'...
-copying path '/nix/store/harqqq4p37lpfj0h57xnwcag9ls0d2fs-expand-response-params' from 'https://cache.nixos.org'...
-copying path '/nix/store/xff3v3hj0slzkxhksrsrscva5scf35an-libffi-3.5.2-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/25h01lplynxf9s0yh75brdhxzcjv4kzp-linux-headers-6.18.7' from 'https://cache.nixos.org'...
-copying path '/nix/store/5z8f64rqr1khgk1vm1amqpz1a9gjr384-mcpp-2.7.2.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/k87a0gv4hg1zmm8j5d3ffmxyvhr13i41-sqlite-3.51.2-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/3nlzlnpqa7fsbx4f0sdd642cjw4rysa6-binutils-2.44-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/njcs5bsgvn7qdzfr7kxjvn0fq8y6i4ys-gmp-6.3.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/87y9237m9c9m9mxk9ajwdfmn78vz6w2y-zlib-1.3.1-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/f1ahhmizr4qi79k2hh0aaryrzzjivf0h-ncurses-6.6-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/p69faj0lr3lqljvrnybmkpxw18skfqlf-isl-0.20' from 'https://cache.nixos.org'...
-copying path '/nix/store/y9xh8dxxbi6ss7mawx5glgazslii4f63-mpfr-4.2.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/9nmzd62x45ayp4vmswvn6z45h6bzrsla-binutils-2.44' from 'https://cache.nixos.org'...
-copying path '/nix/store/5j4mx4vckmmms2spy8x8kqjxcb12kpf5-sqlite-3.51.2-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/j8irrc0mpx029dw0rmadsjylg7h31ync-glibc-2.42-51-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/r9kx65g5cjf1ifsrh6b02y8jsvjprk36-libmpc-1.3.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/sca0pf46jmxva40qahkcwys5c1lvk6n2-gcc-15.2.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/4yi6jj75bb5hhdzpzlxfyf69d35wsf2x-binutils-wrapper-2.44' from 'https://cache.nixos.org'...
-copying path '/nix/store/kbw2j1vag664b3sj3rjwz9v53cqx87sb-gcc-wrapper-15.2.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/3b7fawa8vx17fvzg4xzpf2yr18lwqs9k-souffle-2.5' from 'https://cache.nixos.org'...
-building '/nix/store/cidlz4brwbgahg01wlaqicw7clzh6763-run-souffle-bench.drv'...
 --- Converting CSV files to .fact ---
 Converting Arc.csv...
 Conversion complete: Arc.csv -> Arc.facts
 --- Benchmarking Soufflé: transitive_closure.dl ---
 
-real	0m0.016s
-user	0m0.008s
-sys	0m0.003s
+real	0m0.013s
+user	0m0.005s
+sys	0m0.008s
 --- Benchmarking Complete ---
-Cleaning up .fact files and /tmp/nix-shell.o535BZ/tmp.SmnE6nB6fY...
+Cleaning up .fact files and /tmp/nix-shell.5XuU5D/tmp.PRLobJ0oZh...
 ===
 [38;5;208mrunning souffle benchmark on ./data/set1/G5K.csv[0m
 ===
@@ -382,8 +155,112 @@ Converting Arc.csv...
 Conversion complete: Arc.csv -> Arc.facts
 --- Benchmarking Soufflé: transitive_closure.dl ---
 
-real	0m30.656s
-user	0m30.238s
-sys	0m0.309s
+real	0m30.489s
+user	0m30.098s
+sys	0m0.310s
 --- Benchmarking Complete ---
-Cleaning up .fact files and /tmp/nix-shell.o535BZ/tmp.jenYl9aJL8...
+Cleaning up .fact files and /tmp/nix-shell.5XuU5D/tmp.QHAHgR6KXh...
+postgresql
+===
+[38;5;208mrunning postgresql benchmark on ./data/set3/mm[0m
+===
+warning: creating lock file "/home/mees/Documents/project/execution/postgresql/flake.lock": 
+• Added input 'nixpkgs':
+    'github:NixOS/nixpkgs/fe416aaedd397cacb33a610b33d60ff2b431b127?narHash=sha256-b/GV2ysM8mKHhinse2wz%2BuP37epUrSE%2BsAKXy/xvBY4%3D' (2026-03-12)
+INFO:    Using cached SIF image
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+The files belonging to this database system will be owned by user "mees".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... CET
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... sh: locale: not found
+2026-03-13 19:55:48.731 CET [26676] WARNING:  no usable system locales were found
+ok
+syncing data to disk ... ok
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2026-03-13 19:55:49.152 CET [26682] LOG:  starting PostgreSQL 16.13 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-03-13 19:55:49.152 CET [26682] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-03-13 19:55:49.152 CET [26682] LOG:  listening on IPv6 address "::", port 5432
+2026-03-13 19:55:49.155 CET [26682] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-03-13 19:55:49.159 CET [26685] LOG:  database system was shut down at 2026-03-13 19:55:49 CET
+2026-03-13 19:55:49.164 CET [26682] LOG:  database system is ready to accept connections
+ done
+server started
+2026-03-13 19:55:49.244 CET [26690] FATAL:  database "mees" does not exist
+/var/run/postgresql:5432 - accepting connections
+--- Executing fromcsv_set3.sql ---
+psql:fromcsv_set3.sql:1: NOTICE:  table "arc" does not exist, skipping
+DROP TABLE
+psql:fromcsv_set3.sql:2: NOTICE:  table "nulledge" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+COPY 99
+COPY 99
+
+real	0m0.052s
+user	0m0.004s
+sys	0m0.006s
+--- Executing context-sensitive-dataflow-analysis.sql ---
+ count 
+-------
+   284
+(1 row)
+
+
+real	0m0.017s
+user	0m0.001s
+sys	0m0.003s
+INFO:    Terminating squashfuse_ll after timeout
+INFO:    Timeouts can be caused by a running background process
+Cleaning up...
+INFO:    Using cached SIF image
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+waiting for server to shut down....2026-03-13 19:55:50.442 CET [26682] LOG:  received fast shutdown request
+2026-03-13 19:55:50.448 CET [26682] LOG:  aborting any active transactions
+2026-03-13 19:55:50.451 CET [26682] LOG:  background worker "logical replication launcher" (PID 26688) exited with exit code 1
+2026-03-13 19:55:50.451 CET [26683] LOG:  shutting down
+2026-03-13 19:55:50.452 CET [26683] LOG:  checkpoint starting: shutdown immediate
+2026-03-13 19:55:50.463 CET [26683] LOG:  checkpoint complete: wrote 27 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.004 s, total=0.013 s; sync files=22, longest=0.002 s, average=0.001 s; distance=105 kB, estimate=105 kB; lsn=0/150C0F8, redo lsn=0/150C0F8
+2026-03-13 19:55:50.466 CET [26682] LOG:  database system is shut down
+ done
+server stopped
+souffle
+===
+[38;5;208mrunning souffle benchmark on ./data/set3/mm[0m
+===
+warning: creating lock file "/home/mees/Documents/project/execution/souffle/flake.lock": 
+• Added input 'nixpkgs':
+    'github:NixOS/nixpkgs/fe416aaedd397cacb33a610b33d60ff2b431b127?narHash=sha256-b/GV2ysM8mKHhinse2wz%2BuP37epUrSE%2BsAKXy/xvBY4%3D' (2026-03-12)
+--- Converting CSV files to .fact ---
+Converting Arc.csv...
+Conversion complete: Arc.csv -> Arc.facts
+Converting NullEdge.csv...
+Conversion complete: NullEdge.csv -> NullEdge.facts
+--- Benchmarking Soufflé: context-sensitive-dataflow-analysis.dl ---
+
+real	0m0.013s
+user	0m0.007s
+sys	0m0.006s
+--- Benchmarking Complete ---
+Cleaning up .fact files and /tmp/nix-shell.5XuU5D/tmp.qp066Uz08x...

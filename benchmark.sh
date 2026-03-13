@@ -12,6 +12,7 @@ for benchmark in $benchmarks; do
 
     for db in $dbs_to_test; do
         
+        echo "$db"
 
         programfiles=$(yq ".$db.files[]" $benchmark)
         
