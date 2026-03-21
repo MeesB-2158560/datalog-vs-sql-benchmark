@@ -6,6 +6,19 @@
 * To add or remove files to run per database add or remove those to the benchmark file in `config/<benchmarkname>.toml`
 
 ## running 
+### apptainer
+install apptainer 
+build with 
+```
+apptainer build image.sif project.def
+```
+run with 
+```
+ apptainer run   --containall   --no-home   --fakeroot   --writable-tmpfs   image.sif
+
+```
+
+### nix
 make sure you have nix installed: if not see (installing nix)[https://nixos.org/download/]
 1. copy config/policy.json to ~/.config/containers/policy.json `mkdir -p ~/.config/containers && cp ./config/policy.json ~/.config/containers/policy.json`
 1. Enter the shell with `nix develop`

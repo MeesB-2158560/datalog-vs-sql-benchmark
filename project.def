@@ -1,0 +1,47 @@
+Bootstrap: docker
+From: ubuntu:22.04
+
+%post
+    apt-get update && apt-get install -y git curl xz-utils wget
+    mkdir -p /etc/nix
+    echo "experimental-features = nix-command flakes" > /etc/nix/nix.conf
+    echo "build-users-group =" >> /etc/nix/nix.conf
+    echo "sandbox = false" >> /etc/nix/nix.conf
+
+    mkdir -m 1777 /tmp-env
+    echo "nixuser:x:1000:1000::/tmp:/bin/bash" >> /etc/passwd
+    echo "nixuser:x:1000:" >> /etc/group
+    mkdir -m 0755 /nix && chown root /nix
+    curl -L https://nixos.org/nix/install | USER=root sh -s -- --no-daemon --no-modify-profile
+
+    export PATH=/root/.nix-profile/bin:$PATH
+    apt-get install -y util-linux
+    
+
+    nix-env -iA nixpkgs.yq-go nixpkgs.gzip
+    
+    cd /opt/code/programs
+    cd souffle
+    nix run "path:$(pwd)" -- --help || true
+    cd ../duckdb
+    nix run "path:$(pwd)" -- --help || true
+    cd ../postgresql
+    nix run "path:$(pwd)" -- --help || true
+
+    cd /opt/code/scripts/GTgraph
+    ./GenerateSet1.sh
+
+
+
+%files
+    . /opt/code
+
+%environment
+    export LC_ALL=C
+    export LANG=C
+    export PATH=/root/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH
+    export HOME=/tmp
+
+%runscript
+    cd /opt/code
+    ./benchmark.sh
