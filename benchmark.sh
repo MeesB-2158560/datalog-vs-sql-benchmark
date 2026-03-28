@@ -2,8 +2,12 @@
 
 echo "Starting benchmark suite..."
 
+export NIX_CONFIG="max-jobs = 1"
+
+
 dbs_to_test=$(yq '.dbs_to_test[]' config.toml)
 benchmarks=$(yq '.benchmarks_to_run[]' config.toml)
+programsdir="$(pwd)/programs"
 
 for benchmark in $benchmarks; do
     
@@ -46,25 +50,25 @@ for benchmark in $benchmarks; do
             fi
 
             if [[ $db == "postgresql" ]]; then
-                cd "./execution/postgresql"
-                nix run "path:$(pwd)" -- $programfiles
-                cd "../.."
+		cd "./execution/$db"
+		nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
+		cd "../.."
             elif [[ $db == "duckdb" ]]; then
-                cd "./execution/duckdb"
-                nix run "path:$(pwd)" -- $programfiles
-                cd "../.."
-            elif [[ $db == "souffle" ]]; then
-                cd "./execution/souffle"
-                nix run "path:$(pwd)" -- $programfiles
-                cd "../.."
+		cd "./execution/$db"
+		nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
+		cd "../.."
+	    elif [[ $db == "souffle" ]]; then
+                cd "./execution/$db"
+		nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
+		cd "../.."
            elif [[ $db == "cedardb" ]]; then
-                cd "./execution/cedardb"
-                nix run "path:$(pwd)" -- $programfiles
-                cd "../.."
+                cd "./execution/$db"
+		nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
+		cd "../.."
             elif [[ $db == "recstep" ]]; then
-                cd "./execution/recstep"
-                nix run "path:$(pwd)" -- $programfiles "${filenames[@]}"
-                cd "../.."
+                cd "./execution/$db"
+		nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles "${filenames[@]}"
+		cd "../.."
             fi
         done
         rm -rf "./execution/$db/"*
