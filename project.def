@@ -2,7 +2,7 @@ Bootstrap: docker
 From: ubuntu:22.04
 
 %post
-    apt-get update && apt-get install -y git curl xz-utils wget
+    apt-get update && apt-get install -y git curl xz-utils wget ca-certificates
     mkdir -p /etc/nix
     echo "experimental-features = nix-command flakes" > /etc/nix/nix.conf
     echo "build-users-group =" >> /etc/nix/nix.conf
@@ -27,6 +27,10 @@ From: ubuntu:22.04
     nix run "path:$(pwd)" -- --help || true
     cd ../postgresql
     nix run "path:$(pwd)" -- --help || true
+    cd ../cedardb
+    nix run "path:$(pwd)" -- --help || true
+    
+
 
     cd /opt/code/scripts/GTgraph
     ./GenerateSet1.sh
@@ -37,6 +41,7 @@ From: ubuntu:22.04
     . /opt/code
 
 %environment
+    export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
     export LC_ALL=C
     export LANG=C
     export PATH=/root/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH
