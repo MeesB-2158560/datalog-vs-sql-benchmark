@@ -8,6 +8,7 @@ data/set3/*
 scripts/GTgraph/data
 scripts/GTgraph/result
 
+.cedardb/config
 .env
 
 image.sif
