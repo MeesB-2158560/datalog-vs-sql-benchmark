@@ -25,7 +25,7 @@ for benchmark in $benchmarks; do
             cp $fileToMove "./execution/$db/$file"
         done
 
-        files=("flake.nix" "convert.sh" "setup.sh" "Dockerfile")
+        files=("flake.nix" "convert.sh" "run.sh")
 
         for file in "${files[@]}"; do
             if [ -f "./programs/$db/$file" ]; then
@@ -48,7 +48,7 @@ for benchmark in $benchmarks; do
                     ((index++))
                 done
             fi
-
+# add time out later like timeout -k 1m 2h 30m <command>
             if [[ $db == "postgresql" ]]; then
 		cd "./execution/$db"
 		nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
@@ -59,7 +59,7 @@ for benchmark in $benchmarks; do
 		cd "../.."
 	    elif [[ $db == "souffle" ]]; then
                 cd "./execution/$db"
-		nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
+		timeout -k 1m 2h 30m nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
 		cd "../.."
            elif [[ $db == "cedardb" ]]; then
                 cd "./execution/$db"
@@ -67,7 +67,7 @@ for benchmark in $benchmarks; do
 		cd "../.."
             elif [[ $db == "recstep" ]]; then
                 cd "./execution/$db"
-		nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles "${filenames[@]}"
+		./run.sh "${programfiles[0]}" "${filenames[@]}"
 		cd "../.."
             fi
         done

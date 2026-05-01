@@ -2,7 +2,13 @@ Bootstrap: docker
 From: ubuntu:22.04
 
 %post
-    apt-get update && apt-get install -y git curl xz-utils wget ca-certificates
+    apt-get update && apt-get install -y git neovim curl xz-utils wget ca-certificates build-essential
+   
+    # Set the variables for the build
+    export CC=$(nix-build --no-out-link "<nixpkgs>" -A llvmPackages_5.clang)/bin/clang
+    export CXX=$(nix-build --no-out-link "<nixpkgs>" -A llvmPackages_5.clang)/bin/clang++
+
+
     mkdir -p /etc/nix
     echo "experimental-features = nix-command flakes" > /etc/nix/nix.conf
     echo "build-users-group =" >> /etc/nix/nix.conf
@@ -19,7 +25,12 @@ From: ubuntu:22.04
     
 
     nix-env -iA nixpkgs.yq-go nixpkgs.gzip
-    
+    nix-env -iA clang -f https://github.com/NixOS/nixpkgs/archive/7d0ed7f2e5aea07ab22ccb338d27fbe347ed2f11.tar.gz
+    nix-env -iA cmake -f https://github.com/NixOS/nixpkgs/archive/refs/tags/22.11.tar.gz
+    ln -sf $(which clang) /usr/bin/clang-5.0
+    ln -sf $(which clang++) /usr/bin/clang++-5.0
+
+
     cd /opt/code/programs
     cd souffle
     nix run "path:$(pwd)" -- --help || true
@@ -35,6 +46,13 @@ From: ubuntu:22.04
     cd /opt/code/scripts/GTgraph
     ./GenerateSet1.sh
 
+    export CC=gcc
+    export CXX=/usr/bin/g++
+    mkdir /app
+    cp /opt/code/programs/recstep/setup.sh /app/
+    cd /app
+    ./setup.sh
+    
 
 
 %files
@@ -48,6 +66,9 @@ From: ubuntu:22.04
     export HOME=/tmp
     
 %runscript
+    rm -rf ~/tmp1/*
+    rm -rf ~/tmp2/*
+    /opt/code/scripts/limit_mem_recstep.sh
     cp -r /opt/code/.cedardb /tmp
     cd /opt/code
     ./benchmark.sh

@@ -12,9 +12,9 @@ build with
 ```
 apptainer build image.sif project.def
 ```
-run with 
+run like
 ```
- apptainer run   --containall   --no-home   --fakeroot   --writable-tmpfs   image.sif
+apptainer run --containall --no-home --fakeroot --writable  --bind ~/tmp1:/tmp --bind  ~/tmp2:/opt/code/execution --env ASYNC_COMMIT="off" --env CEDARDB_TMPDIR="/tmp"  --env BUFFERSIZE="2G" --env WORKMEMSIZE="5G" image.sif
 
 ```
 
