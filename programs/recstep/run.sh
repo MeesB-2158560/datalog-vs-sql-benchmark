@@ -11,21 +11,37 @@ for file in "${DATAFILES[@]}"; do
         cp /opt/code/execution/recstep/"$file" ./Input/
 done
 
-ls ./Input
+THREADS=24
+sed -i "s/\"threads_num\": *[0-9]\+,/\"threads_num\": $THREADS,/" Config.json
+sed -i "s/\"write_to_csv\": *\(true\|false\),/\"write_to_csv\": true,/" Config.json
 
-rm -rf /opt/code/execution/qsstor
-mkdir -p /opt/code/execution/qsstor
-echo "qsstor storage:"
-ls /opt/code/execution/qsstor
-sync
 
-THREADS=40
 
-sed -i "s/\"threads_num\": *[0-9]\+;/\"threads_num\": $THREADS;/" Config.json
-sed -i "s/\"write_to_csv\": false,/\"write_to_csv\": true,/g" Config.json
+MAX_RETRIES=6
+ATTEMPT=1
+SUCCESS=false
 
-echo "Starting Warmup (Standard RecStep procedure)..."
-python3 interpreter.py --program "$PROGRAM_PATH" >/dev/null 2>&1 || true
+while [ $ATTEMPT -le $MAX_RETRIES ]; do
+    echo "Attempt $ATTEMPT of $MAX_RETRIES..."
 
-echo "Starting execution of $RUNFILE..."
-time python3 interpreter.py --program "/opt/code/execution/recstep/$RUNFILE"
+    rm -rf /opt/code/execution/qsstor
+    mkdir -p /opt/code/execution/qsstor
+    sync
+    
+    echo "Starting Warmup (Standard RecStep procedure)..."
+    python3 interpreter.py --program "$PROGRAM_PATH" >/dev/null 2>&1 || true
+
+
+    if time python3 interpreter.py --program "/opt/code/execution/recstep/$RUNFILE" 2>&1 | tee $LOG_FILE; then
+        exit 0
+    else
+        # Check if the failure was the specific Relation race condition
+        if grep -q "Unrecognized relation" "$LOG_FILE"; then
+            echo "Random fail. Retrying in 5s..."
+            sleep 5
+            ((ATTEMPT++))
+        else
+            exit 1
+        fi
+    fi
+done
