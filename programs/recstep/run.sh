@@ -31,7 +31,7 @@ while [ $ATTEMPT -le $MAX_RETRIES ]; do
     echo "Starting Warmup (Standard RecStep procedure)..."
     python3 interpreter.py --program "$PROGRAM_PATH" >/dev/null 2>&1 || true
 
-
+    set -o pipefail
     if time python3 interpreter.py --program "/opt/code/execution/recstep/$RUNFILE" 2>&1 | tee $LOG_FILE; then
         exit 0
     else

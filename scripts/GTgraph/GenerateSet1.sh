@@ -6,11 +6,11 @@ mkdir -p data
 
 #./result/bin/GTgraph-random -t 0 -n 5000 -p 0.001 -o data/G5K
 #./result/bin/GTgraph-random -t 0 -n 10000 -p 0.001 -o data/G10K
-./result/bin/GTgraph-random -t 0 -n 10000 -p 0.01 -o data/G10K-0.01
-./result/bin/GTgraph-random -t 0 -n 10000 -p 0.1 -o data/G10K-0.1
-./result/bin/GTgraph-random -t 0 -n 20000 -p 0.001 -o data/G20K
-#./result/bin/GTgraph-random -t 0 -n 40000 -p 0.001 -o data/G40K
-#./result/bin/GTgraph-random -t 0 -n 80000 -p 0.001 -o data/G80K
+#./result/bin/GTgraph-random -t 0 -n 10000 -p 0.01 -o data/G10K-0.01
+#./result/bin/GTgraph-random -t 0 -n 10000 -p 0.1 -o data/G10K-0.1
+#./result/bin/GTgraph-random -t 0 -n 20000 -p 0.001 -o data/G20K
+./result/bin/GTgraph-random -t 0 -n 40000 -p 0.001 -o data/G40K
+./result/bin/GTgraph-random -t 0 -n 80000 -p 0.001 -o data/G80K
 
 cd data
 
