@@ -1,0 +1,18 @@
+[general]
+dataNames = ["Arc.csv"] 
+data = "set1"
+
+[recstep]
+files = ["same_generation.datalog"]
+
+[souffle]
+files = ["same_generation.dl"]
+
+[postgresql]
+files = ["fromcsv_set1.sql", "same_generation.sql"]
+
+[duckdb]
+files = ["fromcsv_set1.sql", "same_generation.sql"]
+
+[cedardb]
+files = ["fromcsv_set1.sql", "same_generation.sql"]

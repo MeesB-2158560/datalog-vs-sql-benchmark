@@ -7,7 +7,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # 1. Install system dependencies
 RUN apt-get update && apt-get install -y \
     git neovim curl xz-utils wget ca-certificates \
-    build-essential util-linux sudo \
+    build-essential util-linux sudo unzip \
     && rm -rf /var/lib/apt/lists/*
 
 
@@ -26,6 +26,9 @@ RUN mkdir -p /etc/nix && \
 
 RUN curl -L https://nixos.org/nix/install | USER=root sh -s -- --no-daemon
 
+RUN echo "nixuser:x:1000:1000::/tmp:/bin/bash" >> /etc/passwd && \
+    echo "nixuser:x:1000:" >> /etc/group && \
+    usermod -aG nixbld nixuser
 
 # 4. Copy your code into the container
 # This matches your %files section
@@ -51,7 +54,8 @@ RUN bash -c "cd /opt/code/programs/souffle && nix run . -- --help || true" && \
     bash -c "cd /opt/code/programs/cedardb && nix run . -- --help || true"
 
 # Generate datasets and run the recstep setup
-RUN bash -c "cd /opt/code/scripts/GTgraph && /opt/code/scripts/GTgraph/GenerateSet1.sh"
+RUN bash -c "cd /opt/code/scripts/GTgraph && /opt/code/scripts/GTgraph/GenerateSet1.sh" && \
+    bash -c ". /opt/code/.env && cd /opt/code/scripts/Azure && ./GenerateSet3.sh"
 
 RUN mkdir /app && \
     cp /opt/code/programs/recstep/setup.sh /app/ && \
@@ -64,16 +68,12 @@ RUN mkdir /app && \
 # 6. Runtime Configuration (%environment)
 ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt \
     LC_ALL=C \
-    LANG=C \
-    HOME=/tmp
+    LANG=C 
 
 # 7. Start Script (%runscript)
 # We create a wrapper to handle the cleanup and memory limiting logic
-RUN echo '#!/bin/bash\n\
-rm -rf /tmp/tmp1/*\n\
-rm -rf /tmp/tmp2/*\n\
-cp -r /opt/code/.cedardb /tmp\n\
-cd /opt/code\n\
-./benchmark.sh' > /entrypoint.sh && chmod +x /entrypoint.sh
+
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
 ENTRYPOINT ["/entrypoint.sh"]

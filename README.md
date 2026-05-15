@@ -16,9 +16,7 @@ podman build --progress=plain -t benchmark .
 run like 
 ```
 
-podman run --rm -it --memory="1g" --memory-swap="3g" --cpus="4" --cgroup-manager=cgroupfs --network=none --no-hosts  --mount type=tmpfs,destinati
-on=/home,tmpfs-mode=0755 --volume ~/tmp1:/tmp:Z --volume ~/tmp2:/opt/code/execution:Z --env ASYNC_COMMIT="off" --env CEDARDB_TMPDIR="/tmp" --env BUFFERSIZE="2G" --env WORKMEMSIZE="1G" benc
-hmark
+podman run --rm -it --memory="1g" --memory-swap="3g" --cpus="4" --cgroup-manager=cgroupfs --network=none --no-hosts  --mount type=tmpfs,destination=/home,tmpfs-mode=0755 --volume ~/tmp1:/tmp:Z --volume ~/tmp2:/opt/code/execution:Z --env ASYNC_COMMIT="off" --env CEDARDB_TMPDIR="/tmp" --env BUFFERSIZE="2G" --env WORKMEMSIZE="1G" benchmark
 ```
 
 ### apptainer

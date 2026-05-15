@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-
 echo "Starting benchmark suite..."
 
 export NIX_CONFIG="max-jobs = 1"
@@ -37,9 +36,10 @@ for benchmark in $benchmarks; do
             echo "==="
             echo -e "\e[38;5;208mrunning $db benchmark on $file\e[0m"
             echo "==="
-            
-            if [ -f $file ]; then
-                cp "$file" "./execution/$db/${filenames[0]}"
+            if [ -f "$file" ]; then
+        	for target_name in "${filenames[@]}"; do
+            		cp "$file" "./execution/$db/$target_name"
+        	done 
             
             elif [ -d $file ]; then
                 index=0
@@ -48,26 +48,26 @@ for benchmark in $benchmarks; do
                     ((index++))
                 done
             fi
-# add time out later like timeout -k 1m 2h 30m <command>
-            if [[ $db == "postgresql" ]]; then
+            
+	    if [[ $db == "postgresql" ]]; then
 		cd "./execution/$db"
-		nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
+		timeout 7200 nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
 		cd "../.."
             elif [[ $db == "duckdb" ]]; then
 		cd "./execution/$db"
-		nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
+		timeout 7200 nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
 		cd "../.."
 	    elif [[ $db == "souffle" ]]; then
                 cd "./execution/$db"
-		timeout -k 1m 2h 30m nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
+		timeout 7200 nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
 		cd "../.."
            elif [[ $db == "cedardb" ]]; then
                 cd "./execution/$db"
-		nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
+		timeout 7200 nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
 		cd "../.."
             elif [[ $db == "recstep" ]]; then
                 cd "./execution/$db"
-		./run.sh "${programfiles[0]}" "${filenames[@]}"
+		timeout 7200 ./run.sh "${programfiles[0]}" "${filenames[@]}"
 		cd "../.."
             fi
         done

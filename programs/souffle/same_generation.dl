@@ -1,0 +1,10 @@
+.decl Arc(x: number, y: number)
+.input Arc
+
+.decl sg(x: number, y: number)
+.output sg
+
+sg(X, X) :- Arc(X, _).
+sg(X, X) :- Arc(_, X).
+
+sg(X, Y) :- Arc(P1, X), sg(P1, P2), Arc(P2, Y).
