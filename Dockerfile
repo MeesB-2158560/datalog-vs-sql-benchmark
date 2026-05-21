@@ -1,13 +1,12 @@
 # Use Ubuntu 22.04 as the base
-FROM docker.io/library/ubuntu:22.04
-
+FROM docker.io/library/ubuntu:18.04
 # Avoid prompts from apt
 ENV DEBIAN_FRONTEND=noninteractive
 
 # 1. Install system dependencies
 RUN apt-get update && apt-get install -y \
-    git neovim curl xz-utils wget ca-certificates \
-    build-essential util-linux sudo unzip \
+    git neovim curl zlib1g-dev libssl-dev xz-utils wget ca-certificates \
+    build-essential software-properties-common util-linux sudo unzip \
     && rm -rf /var/lib/apt/lists/*
 
 
@@ -38,13 +37,8 @@ COPY . /opt/code
 WORKDIR /opt/code
 
 # Install specific packages via Nix
-RUN nix-env -iA nixpkgs.yq-go nixpkgs.gzip && \
-    nix-env -iA clang -f https://github.com/NixOS/nixpkgs/archive/7d0ed7f2e5aea07ab22ccb338d27fbe347ed2f11.tar.gz && \
-    nix-env -iA cmake -f https://github.com/NixOS/nixpkgs/archive/refs/tags/22.11.tar.gz
+RUN nix-env -iA nixpkgs.yq-go nixpkgs.gzip
 
-# Set up Clang symlinks as per your script
-RUN ln -sf $(which clang) /usr/bin/clang-5.0 && \
-    ln -sf $(which clang++) /usr/bin/clang++-5.0
 
 # Run the pre-downloads/builds for your programs
 # We wrap these in a shell to ensure paths are picked up
@@ -55,12 +49,13 @@ RUN bash -c "cd /opt/code/programs/souffle && nix run . -- --help || true" && \
 
 # Generate datasets and run the recstep setup
 RUN bash -c "cd /opt/code/scripts/GTgraph && /opt/code/scripts/GTgraph/GenerateSet1.sh" && \
+    bash -c "cd /opt/code/scripts/GTgraph && /opt/code/scripts/GTgraph/GenerateSetAndersens.sh" && \
     bash -c ". /opt/code/.env && cd /opt/code/scripts/Azure && ./GenerateSet3.sh"
 
 RUN mkdir /app && \
     cp /opt/code/programs/recstep/setup.sh /app/ && \
     cd /app && \
-    ./setup.sh && \
+    PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" /bin/bash ./setup.sh && \
     mv /app/quickstep-datalog/build/quickstep_cli_shell /app/quickstep-datalog/build/quickstep_cli_shell.real && \
     cp /opt/code/scripts/recstep_wrapper /app/quickstep-datalog/build/quickstep_cli_shell && \
     chmod +x /app/quickstep-datalog/build/quickstep_cli_shell
@@ -70,10 +65,4 @@ ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt \
     LC_ALL=C \
     LANG=C 
 
-# 7. Start Script (%runscript)
-# We create a wrapper to handle the cleanup and memory limiting logic
-
-COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
-
-ENTRYPOINT ["/entrypoint.sh"]
+ENTRYPOINT ["/bin/bash", "-c", "mkdir -p /scratch_tmp && rm -rf /scratch_tmp/tmp1/* /scratch_tmp/tmp2/* && cp -r /opt/code/.cedardb /scratch_tmp && /opt/code/benchmark.sh"]

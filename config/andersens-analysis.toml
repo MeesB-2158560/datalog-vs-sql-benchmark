@@ -1,6 +1,6 @@
 [general]
 dataNames = ["AddressOf.csv", "Assign.csv", "Load.csv", "Store.csv"] 
-data = "set1"
+data = "set_andersens"
 
 [recstep]
 files = ["andersens_analysis.datalog"]

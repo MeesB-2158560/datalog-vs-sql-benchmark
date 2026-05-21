@@ -28,7 +28,7 @@
         trap cleanup EXIT
  
 
- setpriv --reuid 1000 --regid 1000 --clear-groups \
+ ${pkgs.util-linux}/bin/setpriv --reuid 1000 --regid 1000 --clear-groups \
   ${pkgs.postgresql}/bin/initdb \
     --locale=C \
     --encoding=UTF8 \

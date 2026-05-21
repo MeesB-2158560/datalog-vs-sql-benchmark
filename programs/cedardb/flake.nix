@@ -13,7 +13,7 @@
         version = "latest";
         src = pkgs.fetchurl {
           url = "https://download.cedardb.com/latest/cedar-current-amd64.tar.xz";
-          sha256 = "sha256-+Ayvoyddo/8DEoeWtF6NuYzBJ+L2e9gtUonuKfY9lfk="; 
+          sha256 = "sha256-bUz5KpCK1VCyDIzBrFgEaDa94IHLUqsL5N5v6asfRx0="; 
         };
         nativeBuildInputs = [ pkgs.autoPatchelfHook pkgs.gnutar pkgs.xz ];
         buildInputs = [ pkgs.stdenv.cc.cc.lib pkgs.libuuid pkgs.libxcrypt-legacy ];
