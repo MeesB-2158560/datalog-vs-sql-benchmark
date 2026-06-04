@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
-
 echo "Starting benchmark suite..."
+
+export NIX_CONFIG="max-jobs = 1"
+
 
 dbs_to_test=$(yq '.dbs_to_test[]' config.toml)
 benchmarks=$(yq '.benchmarks_to_run[]' config.toml)
+programsdir="$(pwd)/programs"
 
 for benchmark in $benchmarks; do
     
@@ -11,9 +14,7 @@ for benchmark in $benchmarks; do
     datadir="./data/$(yq '.general.data' $benchmark)"
 
     for db in $dbs_to_test; do
-        
-        echo "$db"
-
+      	mkdir "./execution/$db"  
         programfiles=$(yq ".$db.files[]" $benchmark)
         
 
@@ -22,7 +23,7 @@ for benchmark in $benchmarks; do
             cp $fileToMove "./execution/$db/$file"
         done
 
-        files=("flake.nix" "convert.sh" "setup.sh" "Dockerfile")
+        files=("flake.nix" "convert.sh" "run.sh")
 
         for file in "${files[@]}"; do
             if [ -f "./programs/$db/$file" ]; then
@@ -34,9 +35,10 @@ for benchmark in $benchmarks; do
             echo "==="
             echo -e "\e[38;5;208mrunning $db benchmark on $file\e[0m"
             echo "==="
-            
-            if [ -f $file ]; then
-                cp "$file" "./execution/$db/${filenames[0]}"
+            if [ -f "$file" ]; then
+        	for target_name in "${filenames[@]}"; do
+            		cp "$file" "./execution/$db/$target_name"
+        	done 
             
             elif [ -d $file ]; then
                 index=0
@@ -45,27 +47,27 @@ for benchmark in $benchmarks; do
                     ((index++))
                 done
             fi
-
-            if [[ $db == "postgresql" ]]; then
-                cd "./execution/postgresql"
-                nix run "path:$(pwd)" -- $programfiles
-                cd "../.."
+            
+	    if [[ $db == "postgresql" ]]; then
+		cd "./execution/$db"
+		timeout 7200 nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
+		cd "../.."
             elif [[ $db == "duckdb" ]]; then
-                cd "./execution/duckdb"
-                nix run "path:$(pwd)" -- $programfiles
-                cd "../.."
-            elif [[ $db == "souffle" ]]; then
-                cd "./execution/souffle"
-                nix run "path:$(pwd)" -- $programfiles
-                cd "../.."
+		cd "./execution/$db"
+		timeout 7200 nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
+		cd "../.."
+	    elif [[ $db == "souffle" ]]; then
+                cd "./execution/$db"
+		timeout 7200 nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
+		cd "../.."
            elif [[ $db == "cedardb" ]]; then
-                cd "./execution/cedardb"
-                nix run "path:$(pwd)" -- $programfiles
-                cd "../.."
+                cd "./execution/$db"
+		timeout 7200 nix run "path:$programsdir/$db" --no-sandbox --offline -- $programfiles
+		cd "../.."
             elif [[ $db == "recstep" ]]; then
-                cd "./execution/recstep"
-                nix run "path:$(pwd)" -- $programfiles "${filenames[@]}"
-                cd "../.."
+                cd "./execution/$db"
+		timeout 7200 ./run.sh "${programfiles[0]}" "${filenames[@]}"
+		cd "../.."
             fi
         done
         rm -rf "./execution/$db/"*

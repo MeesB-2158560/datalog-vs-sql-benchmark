@@ -1,0 +1,14 @@
+EDB_DECL:
+AddressOf(x int, y int)
+Assign(x int, y int)
+Load(x int, y int)
+Store(x int, y int)
+
+IDB_DECL:
+PointsTo(x int, y int)
+
+RULE_DECL:
+PointsTo(y, x) :- AddressOf(y, x).
+PointsTo(y, x) :- Assign(y, z), PointsTo(z, x).
+PointsTo(y, w) :- Load(y, x), PointsTo(x, z), PointsTo(z, w).
+PointsTo(z, w) :- Store(y, x), PointsTo(y, z), PointsTo(x, w).

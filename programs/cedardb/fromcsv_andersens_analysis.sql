@@ -22,9 +22,9 @@ CREATE TABLE pointsTo (
 );
 
 
-\copy addressOf FROM 'Arc.csv' WITH (FORMAT CSV, HEADER TRUE);
-\copy assign FROM 'Arc.csv' WITH (FORMAT CSV, HEADER TRUE);
-\copy load FROM 'Arc.csv' WITH (FORMAT CSV, HEADER TRUE);
-\copy store FROM 'Arc.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy addressOf FROM 'AddressOf.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy assign FROM 'Assign.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy load FROM 'Load.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy store FROM 'Store.csv' WITH (FORMAT CSV, HEADER TRUE);
 
 

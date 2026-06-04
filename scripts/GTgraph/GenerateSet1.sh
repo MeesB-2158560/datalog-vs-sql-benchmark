@@ -2,10 +2,10 @@
 
 nix-build default.nix
 mkdir -p data
-./result/bin/GTgraph-random -t 0 -n 500 -p 0.001 -o data/G5H
+#./result/bin/GTgraph-random -t 0 -n 500 -p 0.001 -o data/G5H
 
-#./result/bin/GTgraph-random -t 0 -n 5000 -p 0.001 -o data/G5K
-#./result/bin/GTgraph-random -t 0 -n 10000 -p 0.001 -o data/G10K
+./result/bin/GTgraph-random -t 0 -n 5000 -p 0.001 -o data/G5K
+./result/bin/GTgraph-random -t 0 -n 10000 -p 0.001 -o data/G10K
 #./result/bin/GTgraph-random -t 0 -n 10000 -p 0.01 -o data/G10K-0.01
 #./result/bin/GTgraph-random -t 0 -n 10000 -p 0.1 -o data/G10K-0.1
 #./result/bin/GTgraph-random -t 0 -n 20000 -p 0.001 -o data/G20K

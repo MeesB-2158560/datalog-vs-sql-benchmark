@@ -1,0 +1,12 @@
+#!/bin/bash
+
+BINARY_REAL="/app/quickstep-datalog/build/quickstep_cli_shell.real"
+
+STORAGE_PATH="/opt/code/execution/qsstor"
+
+POOL_SIZE_GB=$(echo $WORKMEMSIZE | sed 's/G//g')
+SLOTS=$(( (POOL_SIZE_GB * 1024) / 2 ))
+
+exec "$BINARY_REAL" \
+  --buffer_pool_slots=$SLOTS \
+  "$@"

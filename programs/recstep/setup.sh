@@ -23,7 +23,7 @@ ech "installing gprc"
 git clone -b v1.28.x https://github.com/grpc/grpc
 cd grpc 
 git submodule update --init 
-make -j 3
+make -j 2
 make install 
 
 echo "installing protobuf"
@@ -44,7 +44,7 @@ cd third_party && ./download_and_patch_prerequisites.sh && cd ../
 echo "building quickstep"
 cd build
 cmake -D CMAKE_C_COMPILER=$CC CMAKE_CXX_COMPILER=$CXX CMAKE_BUILD_TYPE=Release -D ENABLE_NETWORK_CLI=True ..
-make quickstep_cli_shell quickstep_client -j 3
+make quickstep_cli_shell quickstep_client -j 1
 
 # recstep:
 

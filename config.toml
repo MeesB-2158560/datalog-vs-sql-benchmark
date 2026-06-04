@@ -14,5 +14,6 @@ dbs_to_test1 = [
   "duckdb",
   "postgresql",
   "recstep",
+  "postgresql",
   "souffle"
 ]
