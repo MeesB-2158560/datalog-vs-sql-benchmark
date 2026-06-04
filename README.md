@@ -15,8 +15,19 @@ podman build --progress=plain -t benchmark .
 
 run like 
 ```
-
-podman run --rm -it --memory="1g" --memory-swap="3g" --cpus="4" --cgroup-manager=cgroupfs --network=none --no-hosts  --mount type=tmpfs,destination=/home,tmpfs-mode=0755 --volume ~/tmp1:/tmp:Z --volume ~/tmp2:/opt/code/execution:Z --env ASYNC_COMMIT="off" --env CEDARDB_TMPDIR="/tmp" --env BUFFERSIZE="2G" --env WORKMEMSIZE="1G" benchmark
+podman run \
+    --memory="120g" \
+    --memory-swap="120g" \
+    --cpus="24" \
+    --cgroup-manager=cgroupfs \
+    --mount type=tmpfs,destination=/home,tmpfs-mode=0777 \
+    --volume "$VSC_SCRATCH_NODE/tmp:/tmp:z" \
+    --volume "$VSC_SCRATCH_NODE/execution:/opt/code/execution:z" \
+    --env ASYNC_COMMIT="off" \
+    --env CEDARDB_TMPDIR="/tmp" \
+    --env BUFFERSIZE="10G" \
+    --env WORKMEMSIZE="110G" \
+    localhost/benchmark:latest
 ```
 
 
