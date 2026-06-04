@@ -1,12 +1,10 @@
 benchmarks_to_run = [
- "./config/andersens-analysis.toml", 
- "./config/context-sensitive-dataflow-analysis.toml"
+  "./config/context-sensitive-dataflow-analysis.toml",
+  "./config/same_generation.toml",
 ]
 
 dbs_to_test = [
   "recstep",
-  "cedardb",
-  "duckdb",
   "postgresql",
   "souffle"
 ]

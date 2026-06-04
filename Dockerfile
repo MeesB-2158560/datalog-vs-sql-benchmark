@@ -1,6 +1,4 @@
-# Use Ubuntu 22.04 as the base
 FROM docker.io/library/ubuntu:18.04
-# Avoid prompts from apt
 ENV DEBIAN_FRONTEND=noninteractive
 
 # 1. Install system dependencies
