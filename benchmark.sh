@@ -15,7 +15,6 @@ for benchmark in $benchmarks; do
 
     for db in $dbs_to_test; do
       	mkdir "./execution/$db"  
-
         programfiles=$(yq ".$db.files[]" $benchmark)
         
 

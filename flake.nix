@@ -18,6 +18,8 @@
           zellij
           htop
           wget
+          apptainer
+          gzip
         ];
 
         shellHook = ''
