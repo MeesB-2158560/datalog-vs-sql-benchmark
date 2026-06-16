@@ -1,0 +1,11 @@
+EDB_DECL:
+Arc(x int, y int)
+
+IDB_DECL:
+sg(x int, y int)
+
+RULE_DECL:
+sg(X, X) :- Arc(X, _).
+sg(X, X) :- Arc(_, X).
+
+sg(X, Y) :- Arc(P1, X), sg(P1, P2), Arc(P2, Y).

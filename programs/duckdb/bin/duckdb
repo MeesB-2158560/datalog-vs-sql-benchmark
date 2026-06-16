@@ -1,0 +1,16 @@
+#!/nix/store/2hjsch59amjs3nbgh7ahcfzm2bfwl8zi-bash-5.3p9/bin/bash
+for sql_file in "$@"; do
+  if [ -f "$sql_file" ]; then
+    
+    # Now we use the actual file path instead of :memory:
+    # Using < redirection as you requested
+    time /nix/store/vik50i0qzdmkkxwdfl9p797mssjfpa07-duckdb-1.4.4/bin/duckdb mydb.duckdb < "$sql_file"
+    
+  else
+    echo "Error: File $sql_file not found."
+  fi
+done
+
+rm -rf mydb.duckdb
+
+

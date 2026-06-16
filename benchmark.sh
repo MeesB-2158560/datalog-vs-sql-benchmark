@@ -30,13 +30,14 @@ for benchmark in $benchmarks; do
             fi
         done
 
-        for file in "$datadir"/*; do
+       for file in "$datadir"/*; do
             echo "==="
             echo -e "\e[38;5;208mrunning $db benchmark on $file\e[0m"
             echo "==="
-            
-            if [ -f $file ]; then
-                cp "$file" "./execution/$db/${filenames[0]}"
+            if [ -f "$file" ]; then
+        	for target_name in "${filenames[@]}"; do
+            		cp "$file" "./execution/$db/$target_name"
+        	done 
             
             elif [ -d $file ]; then
                 index=0
@@ -46,7 +47,8 @@ for benchmark in $benchmarks; do
                 done
             fi
 
-            if [[ $db == "postgresql" ]]; then
+
+           if [[ $db == "postgresql" ]]; then
                 cd "./execution/postgresql"
                 nix run "path:$(pwd)" -- $programfiles
                 cd "../.."

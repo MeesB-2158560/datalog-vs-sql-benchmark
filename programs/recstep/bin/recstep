@@ -1,0 +1,34 @@
+#!/nix/store/2hjsch59amjs3nbgh7ahcfzm2bfwl8zi-bash-5.3p9/bin/bash
+# Create a temporary build context
+TMP_CONTEXT=$(mktemp -d)
+echo "FROM docker.io/library/ubuntu:18.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt update && apt install -y curl wget vim git software-properties-common
+WORKDIR /app
+COPY setup.sh .
+RUN chmod +x ./setup.sh && ./setup.sh
+CMD ["/bin/bash"]
+" > "$TMP_CONTEXT/Dockerfile"
+echo "#!/bin/bash
+apt-get update -y
+apt-get install -y clang-5.0 clang++-5.0 libz-dev build-essential autoconf automake libtool cmake python3-pip python-dev
+export CXX=/usr/bin/clang++-5.0
+export CC=/usr/bin/clang-5.0
+
+git clone https://github.com/Hacker0912/quickstep-datalog
+cd quickstep-datalog && git checkout recstep
+
+# ... (rest of your compilation logic here) ...
+
+cd /app
+git clone https://github.com/Hacker0912/RecStep/
+sed -i 's|/fastdisk/quickstep-datalog/build|/app/quickstep-datalog/build|g' /app/RecStep/Config.json
+" > "$TMP_CONTEXT/setup.sh"
+chmod +x "$TMP_CONTEXT/setup.sh"
+
+echo "Building Container from inline Dockerfile..."
+/nix/store/zzvf2d3g9scx3ms6h6cn0bx6spn1bmap-podman-5.8.1/bin/podman build -t recstep-auto "$TMP_CONTEXT"
+
+# --- (Your existing Podman run/exec logic goes here) ---
+echo "Container is ready. Running benchmark..."
+

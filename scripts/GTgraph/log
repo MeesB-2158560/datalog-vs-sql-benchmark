@@ -4,7 +4,7 @@ Graph Generator Parameters
 **************************
 GRAPH_MODEL		: 0
 n			: 500
-p			: 0.001000
+p			: 0.100000
 m			: 100000000
 SELF_LOOPS		: 0
 MAX_WEIGHT		: 100
@@ -13,6 +13,6 @@ STORE_IN_MEMORY		: 1
 WRITE_TO_FILE		: 1
 SORT_EDGELISTS		: 1
 SORT_TYPE	        : 0
-OUTFILE			: data/G5H
+OUTFILE			: data/G5H-0.1
 LOGFILE			: log
 

@@ -1,0 +1,22 @@
+// EDB Declarations
+.decl AddressOf(x: number, y: number)
+.input AddressOf
+
+.decl Assign(x: number, y: number)
+.input Assign
+
+.decl Load(x: number, y: number)
+.input Load
+
+.decl Store(x: number, y: number)
+.input Store
+
+// IDB Declaration
+.decl PointsTo(x: number, y: number)
+.output PointsTo
+
+// Rules
+PointsTo(y, x) :- AddressOf(y, x).
+PointsTo(y, x) :- Assign(y, z), PointsTo(z, x).
+PointsTo(y, w) :- Load(y, x), PointsTo(x, z), PointsTo(z, w).
+PointsTo(z, w) :- Store(y, x), PointsTo(y, z), PointsTo(x, w).

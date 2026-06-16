@@ -11,9 +11,8 @@ INPUT_FILE="$1"
 BASE_NAME="${INPUT_FILE%.*}"
 OUTPUT_FILE="${BASE_NAME}.facts"
 
-# Perform the conversion: 
-# 1. Remove the first line (header)
-# 2. Replace commas with tabs
 sed '1d; s/,/\t/g' "$INPUT_FILE" > "$OUTPUT_FILE"
+sed -i '/^[[:space:]]*$/d' "$OUTPUT_FILE"
 
 echo "Conversion complete: $INPUT_FILE -> $OUTPUT_FILE"
+

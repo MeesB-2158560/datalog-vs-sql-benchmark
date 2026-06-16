@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -e
+PG_TMP=$(mktemp -d)
+export PGHOST="$PG_TMP"
+export PGDATA="$PG_TMP/data"
+export PGPORT=5435
+cleanup() {
+  echo "Stopping PostgreSQL..."
+  /nix/store/ykvag2qla5kf1jcf8jlpjgsy79xns0cp-postgresql-17.9/bin/pg_ctl stop -D "$PGDATA" -m immediate > /dev/null 2>&1 || true
+  rm -rf "$PG_TMP"
+}
+trap cleanup EXIT
+/nix/store/ykvag2qla5kf1jcf8jlpjgsy79xns0cp-postgresql-17.9/bin/initdb --auth=trust -U postgres "$PGDATA" > /dev/null
+echo "Starting Postgres on socket: $PGHOST"
+/nix/store/ykvag2qla5kf1jcf8jlpjgsy79xns0cp-postgresql-17.9/bin/pg_ctl -l "$PG_TMP/log" -o "-k $PGHOST -p $PGPORT -h \"\"" start > /dev/null
+until /nix/store/ykvag2qla5kf1jcf8jlpjgsy79xns0cp-postgresql-17.9/bin/pg_isready -q -h "$PGHOST" -p $PGPORT; do sleep 0.1; done
+for sql_file in "$@"; do
+  if [ -f "$sql_file" ]; then
+    echo "--- Benchmarking: $sql_file ---"
+    time /nix/store/ykvag2qla5kf1jcf8jlpjgsy79xns0cp-postgresql-17.9/bin/psql -h "$PGHOST" -p $PGPORT -U postgres -d postgres -f "$sql_file"
+  else
+    echo "Error: File $sql_file not found."
+  fi
+done

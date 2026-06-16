@@ -30,6 +30,8 @@
           echo "Cleaning up .fact files and $OUT_TMP..."
           # Clean up the generated .fact files to keep the directory pristine
           rm -f *.fact
+	  echo "=> Count: <="
+	  wc -l $OUT_TMP/*
           rm -rf "$OUT_TMP"
         }
         trap cleanup EXIT

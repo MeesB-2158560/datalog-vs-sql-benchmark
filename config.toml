@@ -1,18 +1,9 @@
-benchmarks_to_run1 = [
- "./config/transitive_closure.toml",
-]
 benchmarks_to_run = [
- "./config/transitive_closure.toml",
- "./config/context-sensitive-dataflow-analysis.toml"
+ "./config/andersens-analysis.toml"
 ]
 dbs_to_test = [
-    "postgresql",
-    "souffle"
-]
-dbs_to_test1 = [
+  "souffle",
   "cedardb",
   "duckdb",
-  "postgresql",
-  "recstep",
-  "souffle"
-]
+  "postgresql"
+ ]

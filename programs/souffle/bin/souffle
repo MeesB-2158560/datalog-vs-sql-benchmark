@@ -1,0 +1,41 @@
+#!/nix/store/2p5ns5n5lc19ghqiqnsfcwnd3v6wj7i2-bash-static-x86_64-unknown-linux-musl-5.3p9/bin/bash
+set -e
+
+# 1. Convert all CSVs to Facts
+# We look for any .csv file in the current directory and run your script
+echo "--- Converting CSV files to .fact ---"
+for csv in *.csv; do
+  if [ -f "$csv" ]; then
+    echo "Converting $csv..."
+    # Ensuring the script is executable and running it
+    chmod +x ./convert.sh
+    ./convert.sh "$csv"
+  fi
+done
+
+# 2. Setup ephemeral output directory
+OUT_TMP=$(mktemp -d)
+
+cleanup() {
+  echo "Cleaning up .fact files and $OUT_TMP..."
+  # Clean up the generated .fact files to keep the directory pristine
+  rm -f *.fact
+  rm -rf "$OUT_TMP"
+}
+trap cleanup EXIT
+
+# 3. Execute all provided .dl files in a single Soufflé run
+# We pass all arguments ($@) directly to the souffle command
+if [ $# -gt 0 ]; then
+  echo "--- Benchmarking Soufflé: $@ ---"
+  
+  # -F. : Look for .fact files in the current directory
+  # -D  : Dump output relations into the temp folder
+  time /nix/store/ii85i5fj3jxg88fb8fx1456cm89gsfv9-souffle-static-x86_64-unknown-linux-musl-2.5/bin/souffle -F. -D"$OUT_TMP" "$@"
+  
+  echo "--- Benchmarking Complete ---"
+else
+  echo "Error: No .dl files provided."
+  exit 1
+fi
+
